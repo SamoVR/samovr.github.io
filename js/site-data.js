@@ -309,7 +309,9 @@ const DEFAULT = {
         { "name": "PHP", "level": 77, "color": "#7f77dd" },
         { "name": "JavaScript", "level": 67, "color": "#7f77dd" },
         { "name": "GLSL", "level": 65, "color": "#7f77dd" },
-        { "name": "C#", "level": 62, "color": "#7f77dd" }
+        { "name": "C#", "level": 62, "color": "#7f77dd" },
+        { "name": "Python", "level": 71, "color": "#7f77dd" },
+        { "name": "Kotlin", "level": 42, "color": "#7f77dd" }
       ]
     },
     {
