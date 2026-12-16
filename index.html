@@ -6,7 +6,7 @@
 <title>Samo_VR · Systems &amp; Graphics Programmer</title>
 
 <!-- ── Discoverability basics ── -->
-<meta name="description" content="Samo_VR builds server-authoritative game systems in Lua for Roblox and real-time graphics in C++ / OpenGL. Browse projects, systems breakdowns, videos and experience.">
+<meta name="description" content="Samo_VR writes game systems in Lua for Roblox and graphics code in C++ with OpenGL, including RIFT, a game engine of his own. Projects, system write-ups, videos and experience.">
 <meta name="author" content="Samo_VR">
 <link rel="canonical" href="https://samovr.github.io/">
 <meta name="theme-color" content="#857ef4">
@@ -15,7 +15,7 @@
 <!-- Open Graph (Facebook, Discord, LinkedIn, etc.) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Samo_VR · Systems & Graphics Programmer">
-<meta property="og:description" content="Game systems in Lua for Roblox, real-time graphics in C++ / OpenGL. Projects, system breakdowns and videos.">
+<meta property="og:description" content="Game systems in Lua for Roblox, graphics in C++ and OpenGL, and RIFT, a game engine of my own.">
 <meta property="og:url" content="https://samovr.github.io/">
 <meta property="og:site_name" content="Samo_VR">
 <meta property="og:image" content="https://samovr.github.io/images/og-card.png?v=2">
@@ -26,7 +26,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Samo_VR · Systems & Graphics Programmer">
-<meta name="twitter:description" content="Game systems in Lua for Roblox, real-time graphics in C++ / OpenGL.">
+<meta name="twitter:description" content="Game systems in Lua for Roblox, graphics in C++ and OpenGL, and RIFT, a game engine of my own.">
 <meta name="twitter:image" content="https://samovr.github.io/images/og-card.png?v=2">
 
 <link rel="icon" href="images/favicon.svg?v=2" type="image/svg+xml">
@@ -48,10 +48,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/shared.css?v=20261108a">
-<link rel="stylesheet" href="css/portfolio.css?v=20261108a">
-<link rel="stylesheet" href="css/medical-demo.css?v=20261108a">
-<link rel="stylesheet" href="css/samos-demo.css?v=20261108a">
+<link rel="stylesheet" href="css/shared.css?v=20261216b">
+<link rel="stylesheet" href="css/portfolio.css?v=20261216b">
+<link rel="stylesheet" href="css/samos-demo.css?v=20261216b">
 <script>
   document.documentElement.classList.add('js', 'js-reveal', 'js-hero');
   // if any script fails, never leave content hidden waiting for an animation
@@ -62,7 +61,6 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
-<div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
 
 <!-- ════════ NAV ════════ -->
 <header class="nav" id="nav">
@@ -84,7 +82,7 @@
       <span class="cmdk-trigger-text">Search</span>
       <kbd id="cmdk-kbd">Ctrl K</kbd>
     </button>
-    <a class="btn btn-primary btn-sm nav-cta" href="#contact">Let's talk</a>
+    <a class="btn btn-primary btn-sm nav-cta" href="#contact">Get in touch</a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span>
     </button>
@@ -93,13 +91,13 @@
 
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
   <nav aria-label="Mobile">
-    <a href="#top"><span>00</span>Home</a>
-    <a href="#about"><span>01</span>About</a>
-    <a href="#projects"><span>02</span>Work</a>
-    <a href="#experience"><span>03</span>Experience</a>
-    <a href="#skills"><span>04</span>Skills</a>
-    <a href="#terminal-section" id="mobile-terminal-link"><span>05</span>Terminal</a>
-    <a href="#contact"><span>06</span>Contact</a>
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#terminal-section" id="mobile-terminal-link">Terminal</a>
+    <a href="#contact">Contact</a>
   </nav>
   <div class="mobile-menu-foot" id="mobile-menu-foot"></div>
 </div>
@@ -117,14 +115,13 @@
       </div>
       <p class="hero-eyebrow" id="hero-eyebrow" data-hero>Systems &amp; Graphics Programmer</p>
       <h1 class="hero-name" data-hero><span class="hero-name-main" data-scramble="Samo">Samo</span><span class="hero-name-accent" data-scramble="_VR">_VR</span></h1>
-      <p class="hero-role" data-hero>I <span class="hero-role-text" id="role-rotator">build game systems in Lua.</span><span class="hero-caret" aria-hidden="true"></span></p>
+      <p class="hero-role" data-hero>I <span class="hero-role-text" id="role-rotator">write Lua by day.</span><span class="hero-caret" aria-hidden="true"></span></p>
       <p class="hero-bio" id="hero-bio" data-hero></p>
       <div class="hero-cta" data-hero>
-        <a class="btn btn-primary btn-lg magnetic" href="#projects">
-          View my work
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a class="btn btn-primary btn-lg" href="#projects">
+          See my work
         </a>
-        <a class="btn btn-outline btn-lg magnetic" href="#contact">Get in touch</a>
+        <a class="btn btn-outline btn-lg" href="#contact">Get in touch</a>
       </div>
       <dl class="hero-stats" id="hero-stats" data-hero></dl>
     </div>
@@ -143,7 +140,6 @@
           <span class="code-foot-ok" id="code-ok">● Ready</span>
         </div>
       </div>
-      <div class="float-chip"><span class="chip-mono">{ }</span>Modular by design</div>
     </div>
   </div>
 </section>
@@ -157,10 +153,9 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <div>
-        <p class="section-tag"><span class="section-idx">01</span><span data-text="sections.about.tag">About</span></p>
         <h2 class="section-title" data-text="sections.about.title">Who I am</h2>
       </div>
-      <p class="section-lede" data-text="sections.about.lede">Programmer working where gameplay meets engineering: systems that are secure, modular and pleasant to maintain.</p>
+      <p class="section-lede" data-text="sections.about.lede">Where I come from and what I work on.</p>
     </header>
     <div class="bento" id="about-grid"></div>
   </div>
@@ -171,10 +166,9 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <div>
-        <p class="section-tag"><span class="section-idx">02</span><span data-text="sections.projects.tag">Selected work</span></p>
         <h2 class="section-title" data-text="sections.projects.title">Things I've built</h2>
       </div>
-      <p class="section-lede" data-text="sections.projects.lede">Game systems, tools and a render engine. Open any project for the full breakdown, screenshots and videos.</p>
+      <p class="section-lede" data-text="sections.projects.lede">Every project has its own page with screenshots, videos and write-ups of the systems behind it. SAM-OS even runs in your browser.</p>
     </header>
     <div class="filter-bar" id="project-filter-bar" role="group" aria-label="Filter projects"></div>
     <div class="projects-grid" id="projects-container"></div>
@@ -187,10 +181,9 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <div>
-        <p class="section-tag"><span class="section-idx">03</span><span data-text="sections.experience.tag">Experience</span></p>
         <h2 class="section-title" data-text="sections.experience.title">Where I've worked</h2>
       </div>
-      <p class="section-lede" data-text="sections.experience.lede">Teams and projects I've written systems for, newest first.</p>
+      <p class="section-lede" data-text="sections.experience.lede">Teams I've written systems for, newest first.</p>
     </header>
     <div class="timeline" id="experience-container"></div>
   </div>
@@ -201,10 +194,9 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <div>
-        <p class="section-tag"><span class="section-idx">04</span><span data-text="sections.skills.tag">Toolbox</span></p>
-        <h2 class="section-title" data-text="sections.skills.title">Languages &amp; tools</h2>
+        <h2 class="section-title" data-text="sections.skills.title">Languages and tools</h2>
       </div>
-      <p class="section-lede" data-text="sections.skills.lede">What I reach for, and how comfortable I am with it.</p>
+      <p class="section-lede" data-text="sections.skills.lede">What I use, and how well I know it.</p>
     </header>
     <div class="skills-grid" id="skills-container"></div>
   </div>
@@ -215,10 +207,9 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <div>
-        <p class="section-tag"><span class="section-idx">05</span><span data-text="sections.terminal.tag">A little easter egg</span></p>
-        <h2 class="section-title" data-text="sections.terminal.title">Poking around</h2>
+        <h2 class="section-title" data-text="sections.terminal.title">A small shell</h2>
       </div>
-      <p class="section-lede" data-html="sections.terminal.lede">A real (tiny) shell. Click it and type <code>help</code>.</p>
+      <p class="section-lede" data-html="sections.terminal.lede">It's a real one, just tiny. Click it and type <code>help</code>.</p>
     </header>
     <div class="term-window" id="term-window" data-reveal>
       <div class="term-titlebar">
@@ -236,9 +227,8 @@
   <div class="contact-glow" aria-hidden="true"></div>
   <div class="container">
     <div class="contact-inner" data-reveal>
-      <p class="section-tag"><span class="section-idx">06</span><span data-text="sections.contact.tag">Contact</span></p>
-      <h2 class="contact-title"><span data-text="sections.contact.title" style="color:inherit">Let's connect</span><span>.</span></h2>
-      <p class="contact-tagline" id="contact-tagline">Open to collaborations, freelance work, or just talking about code.</p>
+      <h2 class="contact-title"><span data-text="sections.contact.title">Get in touch</span></h2>
+      <p class="contact-tagline" id="contact-tagline">I'm open to freelance work and collaborations, and always happy to talk code.</p>
       <div class="contact-links" id="contact-links"></div>
     </div>
   </div>
@@ -268,75 +258,6 @@
   <svg class="to-top-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3m0 0L4 7m4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<!-- ════════ PROJECT DETAIL ════════ -->
-<div class="pm-overlay" id="pm-overlay" hidden>
-  <div class="pm-sheet" id="pm-sheet" role="dialog" aria-modal="true" aria-labelledby="pm-title" tabindex="-1">
-    <header class="pm-bar">
-      <div class="pm-bar-id">
-        <span class="pm-icon" id="pm-icon"></span>
-        <div class="pm-bar-text">
-          <h2 class="pm-title" id="pm-title"></h2>
-          <div class="pm-sub" id="pm-sub"></div>
-        </div>
-      </div>
-      <div class="pm-bar-actions">
-        <button class="icon-btn" id="pm-share" type="button" aria-label="Copy a link to this project" title="Copy link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1 1M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-        <button class="icon-btn" id="pm-prev" type="button" aria-label="Previous project" title="Previous project">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="icon-btn" id="pm-next" type="button" aria-label="Next project" title="Next project">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="icon-btn pm-close" id="pm-close" type="button" aria-label="Close" title="Close (Esc)">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <div class="pm-scroll" id="pm-scroll" data-lenis-prevent>
-      <div class="pm-media" id="pm-media"></div>
-
-      <div class="pm-content">
-        <div class="pm-main">
-          <section class="pm-block">
-            <h3 class="pm-label">About this project</h3>
-            <div class="pm-desc" id="pm-desc"></div>
-          </section>
-          <section class="pm-block" id="pm-video-sec" hidden>
-            <h3 class="pm-label">Showcase video</h3>
-            <div id="pm-video"></div>
-          </section>
-          <section class="pm-block" id="pm-demo-sec" hidden>
-            <div class="pm-label-row">
-              <h3 class="pm-label">Try it: interactive replica</h3>
-              <span class="pm-label-note">Runs in your browser, built from the system's own rules</span>
-            </div>
-            <div id="pm-demo"></div>
-          </section>
-          <section class="pm-block" id="pm-systems-sec" hidden></section>
-        </div>
-
-        <aside class="pm-side">
-          <dl class="pm-facts" id="pm-facts"></dl>
-          <div class="pm-side-block" id="pm-highlights-wrap" hidden>
-            <h3 class="pm-label">Highlights</h3>
-            <ul class="pm-highlights" id="pm-highlights"></ul>
-          </div>
-          <div class="pm-side-block">
-            <h3 class="pm-label">Stack</h3>
-            <div class="pm-tags" id="pm-tags"></div>
-          </div>
-          <div class="pm-links" id="pm-links"></div>
-        </aside>
-      </div>
-
-      <nav class="pm-footer" id="pm-footer" aria-label="More projects"></nav>
-    </div>
-  </div>
-</div>
-
 <!-- ════════ LIGHTBOX (full-res viewer) ════════ -->
 <div class="lb-overlay" id="lb-overlay" hidden>
   <div class="lb-count" id="lb-count"></div>
@@ -365,9 +286,9 @@
   </div>
 </div>
 
-<script src="vendor/gsap.min.js?v=20261108a" defer></script>
-<script src="vendor/ScrollTrigger.min.js?v=20261108a" defer></script>
-<script src="vendor/lenis.min.js?v=20261108a" defer></script>
+<script src="vendor/gsap.min.js?v=20261216b" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=20261216b" defer></script>
+<script src="vendor/lenis.min.js?v=20261216b" defer></script>
 <!-- site data: fresh URL on every load, so a pushed change shows up on the next refresh (never cached) -->
 <script>document.write('<script src="js/site-data.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
@@ -376,13 +297,12 @@
     document.write('<style>body > *:not(#lockdown-wall){visibility:hidden !important}</style>');
   }
 </script>
-<script src="js/shared-data.js?v=20261108a" defer></script>
-<script src="js/tab-format.js?v=20261108a" defer></script>
-<script src="js/hero-shader.js?v=20261108a" defer></script>
-<script src="js/medical-demo.js?v=20261108a" defer></script>
-<script src="js/samos-demo.js?v=20261108a" defer></script>
-<script src="js/terminal.js?v=20261108a" defer></script>
-<script src="js/portfolio.js?v=20261108a" defer></script>
-<script src="js/fx.js?v=20261108a" defer></script>
+<script src="js/shared-data.js?v=20261216b" defer></script>
+<script src="js/tab-format.js?v=20261216b" defer></script>
+<script src="js/hero-shader.js?v=20261216b" defer></script>
+<script src="js/samos-demo.js?v=20261216b" defer></script>
+<script src="js/terminal.js?v=20261216b" defer></script>
+<script src="js/portfolio.js?v=20261216b" defer></script>
+<script src="js/fx.js?v=20261216b" defer></script>
 </body>
 </html>

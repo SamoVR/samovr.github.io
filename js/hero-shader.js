@@ -1,12 +1,8 @@
 /* ════════════════════════════════════════════════
    HERO SHADER - raw WebGL, no libraries
-   Two layers in one pass:
-     1. a domain-warped fbm field in the site's accent colours that drifts
-        slowly and leans toward the cursor
-     2. an engine-style ground grid (like the RIFT viewport) seen through an
-        orbit camera, with the red X and cyan Z axes running through the
-        origin. The lens is shifted so the origin sits under my name, and
-        the grid lines pick up the field's colour where it glows.
+   An engine-style ground grid (like the RIFT viewport) seen through an
+   orbit camera, with the red X and cyan Z axes running through the
+   origin. The lens is shifted so the origin sits under my name.
    Rendered at reduced resolution and paused whenever the hero is
    off-screen or the tab is hidden, so it costs nothing while you're
    reading the rest of the page.
@@ -39,18 +35,6 @@ const HeroShader = (() => {
       p += dot(p, p + 45.32);
       return fract(p.x * p.y);
     }
-    float noise(vec2 p) {
-      vec2 i = floor(p), f = fract(p);
-      vec2 u = f * f * (3.0 - 2.0 * f);
-      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-                 mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-    }
-    float fbm(vec2 p) {
-      float v = 0.0, a = 0.5;
-      mat2 r = mat2(0.8, 0.6, -0.6, 0.8);
-      for (int i = 0; i < 5; i++) { v += a * noise(p); p = r * p * 2.02; a *= 0.5; }
-      return v;
-    }
 
     // footprint of one pixel on the floor, in world units
     vec2 footprint(vec2 c, float t, float rdy) {
@@ -71,31 +55,12 @@ const HeroShader = (() => {
     void main() {
       vec2 uv = gl_FragCoord.xy / uRes;
       vec2 p  = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-      vec2 m  = (uMouse - 0.5) * vec2(uRes.x / uRes.y, 1.0);
-      float t = uTime * 0.035;
-
-      // ── layer 1: the energy field (unchanged from the original hero) ──
-      vec2 q = vec2(fbm(p * 1.5 + t + m * 0.15), fbm(p * 1.5 - t + vec2(3.1, 1.7)));
-      vec2 r = vec2(fbm(p * 1.3 + 2.0 * q + vec2(1.7, 9.2) + t * 1.4),
-                    fbm(p * 1.3 + 2.0 * q + vec2(8.3, 2.8) - t));
-      float f = fbm(p * 1.1 + 2.3 * r + uScroll * 0.6);
 
       vec3 base   = vec3(0.031, 0.031, 0.043);
       vec3 violet = vec3(0.545, 0.518, 1.0);
-      vec3 cyan   = vec3(0.220, 0.741, 0.973);
-      vec3 rose   = vec3(0.898, 0.282, 0.302);
-
       vec3 col = base;
-      col = mix(col, violet * 0.55, smoothstep(0.32, 0.95, f) * 0.78);
-      col = mix(col, cyan * 0.42,   smoothstep(0.50, 1.00, r.x) * 0.38);
-      col = mix(col, rose * 0.38,   smoothstep(0.62, 1.05, q.y * f * 1.6) * 0.22);
-      float glow = smoothstep(0.3, 0.9, f);
 
-      // soft light that follows the cursor
-      float d = length(p - m);
-      col += violet * 0.13 * exp(-d * d * 4.0);
-
-      // ── layer 2: the engine grid floor ──
+      // ── the engine grid floor ──
       float ease = 1.0 - pow(1.0 - uIntro, 3.0);
       float yaw   = mix(1.05, 0.62, ease) + sin(uTime * 0.05) * 0.06 + (uMouse.x - 0.5) * 0.18;
       float pitch = mix(1.10, 0.42, ease) + (uMouse.y - 0.5) * 0.06 + uScroll * 0.25;
@@ -116,11 +81,11 @@ const HeroShader = (() => {
         float ax = 1.0 - min(abs(g.y) / fwm.y / 1.5, 1.0);
         float az = 1.0 - min(abs(g.x) / fwm.x / 1.5, 1.0);
         float axisFade = fog * (1.0 - smoothstep(0.25, 0.9, max(fwm.x, fwm.y)));
-        // lines are faint in the dark and light up where the field glows
-        vec3 lineCol = mix(LINE, violet * 1.25, glow);
-        float lift = 0.6 + glow * 0.9;
-        col = mix(col, lineCol, minor * 0.07 * fog * lift * ease);
-        col = mix(col, lineCol, major * 0.14 * fog * lift * ease);
+        // lines pick up a little violet near the origin
+        float near = exp(-dot(g, g) * 0.004);
+        vec3 lineCol = mix(LINE, violet, near * 0.6);
+        col = mix(col, lineCol, minor * 0.08 * fog * ease);
+        col = mix(col, lineCol, major * 0.17 * fog * ease);
         col = mix(col, AXIS_X, ax * 0.5 * axisFade * ease);
         col = mix(col, AXIS_Z, az * 0.5 * axisFade * ease);
       }

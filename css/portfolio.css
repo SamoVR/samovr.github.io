@@ -716,3 +716,52 @@ section[id]{scroll-margin-top:72px}
 .pm-desc ul{padding-left:1.25rem;margin-top:.6em}
 .pm-desc li+li{margin-top:.35em}
 .pm-desc li::marker{color:var(--ac)}
+
+/* ════════════════ PROJECT PAGES (work/<slug>/) ════════════════ */
+@view-transition{navigation:auto}
+.pp{--ac:var(--accent);padding-top:64px}
+.pp-head{padding:3.5rem 0 2rem}
+.pp-back{display:inline-block;margin-bottom:1.75rem;font-size:14px;color:var(--muted);text-decoration:none}
+.pp-back::before{content:'← '}
+.pp-back:hover{color:var(--text)}
+.pp-id{display:flex;align-items:center;gap:1rem}
+.pp-id .pm-icon{width:56px;height:56px;border-radius:14px;font-size:26px}
+.pp-title{font-family:var(--mono);font-size:clamp(1.9rem,4.4vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+.pp .pm-sub{font-size:13px;margin-top:.4rem;flex-wrap:wrap;white-space:normal;gap:.35rem 1rem}
+.pp-lede{max-width:62ch;margin-top:1.5rem;font-size:17px;line-height:1.7;color:#c4c4cf}
+.pp-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
+.pp-actions .btn-primary{background:var(--ac);border-color:var(--ac)}
+.pp .pm-media{padding:0}
+.pp .pm-content{padding:3rem 0 4rem}
+.pp .pm-footer{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:2rem}
+.pp .pm-desc{max-width:68ch}
+.pp-head .pm-icon img{display:block}
+@media (max-width:900px){.pp .pm-content{grid-template-columns:1fr;padding:2rem 0 3rem}}
+@media (max-width:600px){.pp-head{padding:2.25rem 0 1.5rem}.pp-actions .btn{flex:1 1 100%}.pp .pm-footer{grid-template-columns:1fr}}
+
+/* ════════════════ PLAIN LABELS ════════════════
+   sentence case, normal tracking, no decorative rules */
+.section-tag,.section-idx,.hero-eyebrow,.bento-label,.featured-kicker,.exp-now,.skill-group-title,.skill-tier,.contact-label,
+.pm-label,.pm-fact dt,.pm-foot-dir,.tm-eyebrow,.tm-rich h3,.tm-label,.tm-nav-dir,.cmdk-group,.featured-systems-label{text-transform:none;letter-spacing:0}
+.section-idx{display:none}
+.hero-eyebrow::before,.pm-label::before{display:none}
+.pm-label{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--text)}
+.pm-fact dt{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.pm-foot-dir{font-family:var(--sans);font-size:12.5px}
+.project-name a{color:inherit;text-decoration:none}
+.project-name a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.project-card{cursor:pointer}
+a.featured-system{text-decoration:none}
+.pm-footer a{text-decoration:none;color:inherit}
+
+/* small labels in the body font; monospace stays for code, names and tags */
+.bento-label,.project-meta,.exp-now,.skill-group-title,.skill-tier,.contact-label,.pm-sub,.pd-systems-hint{font-family:var(--sans)}
+.bento-label,.contact-label{font-size:12.5px}
+.bento-label::before{display:none}
+.project-meta{font-size:12.5px}
+.skill-group-title{font-size:14px}
+.skill-tier{font-size:12px}
+.exp-now{font-size:11.5px}
+.pp .pm-sub{font-size:14px}
+.contact-title span{color:inherit}
+.contact-icon{color:var(--accent-hi)}

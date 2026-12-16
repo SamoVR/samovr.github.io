@@ -848,7 +848,7 @@ function buildTabRow(tab, i) {
     <div class="grid2">
       <div class="fgroup"><label>Tagline (optional)</label><input type="text" class="tab-tagline-input" placeholder="One short line under the title"></div>
       <div class="fgroup"><label>Live demo</label><select class="tab-demo-input">
-        <option value="">None</option><option value="medical">Medical Examine System replica</option><option value="samos">SAM-OS terminal replica</option>
+        <option value="">None</option><option value="samos">SAM-OS terminal replica</option>
       </select></div>
     </div>
     <div class="fgroup"><label>Highlights (optional, one per line)</label><textarea class="fta tab-highlights-input" style="min-height:70px"></textarea></div>

@@ -16,6 +16,11 @@ const state = {
 
 // shared between portfolio.js and fx.js
 const SVR = window.SVR = { lenis: null, locks: 0, fx: null };
+// Each project has its own page, /work/<slug>/ (written by build-pages.mjs).
+// On those pages this is the project's slug; on the homepage it's ''.
+const PAGE = document.body.dataset.project || '';
+const projectUrl = (p, hash) => `/work/${projectSlug(p)}/${hash ? '#' + hash : ''}`;
+const findProject = slug => state.projects.findIndex(p => projectSlug(p) === slug || (p.aliases || []).includes(slug));
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -125,7 +130,7 @@ const systemsCount = () => state.projects.reduce((n, p) => n + (p.tabs || []).le
 const featuredIndex = () => { const i = state.projects.findIndex(p => p.featured); return i; };
 const systemSlug = t => (t && t.slug) || projectSlug({ name: t && t.title });
 const hasDemo = p => !!p.demo || (p.tabs || []).some(t => t.demo);
-const DEMOS = { medical: () => typeof MedicalDemo !== 'undefined' && MedicalDemo, samos: () => typeof SamosDemo !== 'undefined' && SamosDemo };
+const DEMOS = { samos: () => typeof SamosDemo !== 'undefined' && SamosDemo };
 // the system flagged `latest` (falls back to the featured project itself)
 function latestRelease() {
   for (let i = 0; i < state.projects.length; i++) {
@@ -137,9 +142,9 @@ function latestRelease() {
 }
 function openSystem(pi, ti) {
   const p = state.projects[pi], t = p && (p.tabs || [])[ti];
-  if (!t) return openProject(pi);
-  if (pmIndex !== pi || $('#pm-overlay').hidden) openProject(pi, { push: true });
-  openTabModal(t, p.accentColor, { project: p.name, tabs: p.tabs, index: ti, pi });
+  if (!p) return;
+  if (projectSlug(p) !== PAGE) { location.href = projectUrl(p, t ? systemSlug(t) : ''); return; }
+  if (t) openTabModal(t, p.accentColor, { project: p.name, tabs: p.tabs, index: ti, pi });
 }
 
 // ═══════════════ RENDER: HERO ═══════════════
@@ -223,7 +228,7 @@ function renderAbout() {
           <div class="bento-now-title">${esc(ft ? ft.title : fp.name)}</div>
           <div class="bento-now-sub">${esc(ft ? `${ft.tagline || ''}${ft.tagline ? '. ' : ''}A system in ${fp.name}.` : fp.shortDesc || '')}</div>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" data-open-project="${lr.pi}"${ft ? ` data-system="${lr.ti}"` : ''}>${ft && ft.demo ? 'Try the live demo' : 'Open'} ${arrowIcon}</button>
+        <a class="btn btn-outline btn-sm" href="${esc(projectUrl(fp, ft ? systemSlug(ft) : ''))}">${ft && ft.demo ? 'Try the live demo' : 'Read about it'}</a>
       </div>`;
     const at = state.about.findIndex(c => c.width === 'full');
     cards.splice(at >= 0 ? at + 1 : cards.length, 0, now);
@@ -309,7 +314,7 @@ function projectCardHTML(p, i) {
   const meta = [p.year, featured ? '' : p.role].filter(Boolean).map(esc).join(' · ');
   const badges = `<div class="project-badges">
       <span class="badge ${st.cls}"><i class="badge-dot"></i>${st.text}</span>
-      <span style="display:flex;gap:.4rem">${hasDemo(p) ? '<span class="badge">◉ Live demo</span>' : ''}${p.videoUrl || (p.tabs || []).some(t => youtubeId(t.videoUrl)) ? '<span class="badge badge-video">▶ Video</span>' : ''}</span>
+      <span style="display:flex;gap:.4rem">${hasDemo(p) ? '<span class="badge">Live demo</span>' : ''}${p.videoUrl || (p.tabs || []).some(t => youtubeId(t.videoUrl)) ? '<span class="badge badge-video">Video</span>' : ''}</span>
     </div>`;
   const media = showMedia ? `<div class="project-media">${mediaHTML(cover, { thumb: !featured, alt: p.name + ' screenshot' })}<div class="project-media-tint"></div>${badges}</div>` : '';
 
@@ -320,35 +325,34 @@ function projectCardHTML(p, i) {
       <div class="project-body">
         <div class="project-icon">${renderIconMarkup(p, '💻')}</div>
         <div class="project-meta"><span class="featured-kicker">Featured</span>${p.year ? `<span>${esc(p.year)}</span>` : ''}${p.role ? `<span>${esc(p.role)}</span>` : ''}</div>
-        <h3 class="project-name">${nameHTML(p.name)}</h3>
+        <h3 class="project-name"><a href="${esc(projectUrl(p))}">${nameHTML(p.name)}</a></h3>
         <p class="project-desc">${esc(p.shortDesc || '')}</p>
         ${(p.tabs || []).length ? `
         <div class="featured-systems">
           <div class="featured-systems-label">Systems</div>
-          ${p.tabs.map((t, ti) => `
-            <button type="button" class="featured-system" data-open-project="${i}" data-system="${ti}">
-              <span class="featured-system-idx">${String(ti + 1).padStart(2, '0')}</span>
+          ${p.tabs.map(t => `
+            <a class="featured-system" href="${esc(projectUrl(p, systemSlug(t)))}">
               <span class="featured-system-text"><b>${esc(t.title)}</b>${t.tagline ? `<small>${esc(t.tagline)}</small>` : ''}</span>
               ${t.latest ? '<span class="featured-system-tag new">New</span>' : ''}${t.demo ? '<span class="featured-system-tag">Live demo</span>' : ''}
               <span class="featured-system-go" aria-hidden="true">${arrowIcon}</span>
-            </button>`).join('')}
+            </a>`).join('')}
         </div>` : (p.highlights || []).length ? `<ul class="featured-highlights">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
         <div class="featured-actions">
-          <button type="button" class="btn btn-primary" data-open-project="${i}">Read the breakdown ${arrowIcon}</button>
-          ${p.demo ? `<button type="button" class="btn btn-outline" data-open-project="${i}" data-section="demo">Try the live demo</button>` : ''}
-          ${p.videoUrl ? `<button type="button" class="btn btn-outline" data-open-project="${i}" data-section="video">${playIcon.replace('22', '14').replace('22', '14')} Watch</button>` : ''}
+          <a class="btn btn-primary" href="${esc(projectUrl(p))}">View project</a>
+          ${p.demo ? `<a class="btn btn-outline" href="${esc(projectUrl(p, 'demo'))}">Try the live demo</a>` : ''}
+          ${p.videoUrl ? `<a class="btn btn-outline" href="${esc(projectUrl(p, 'video'))}">Watch the video</a>` : ''}
           <span class="project-langs">${langs}</span>
         </div>
       </div>
     </article>`;
   }
   return `
-    <article class="project-card" data-pidx="${i}" data-tags="${esc(splitList(p.tags).join('|'))}" tabindex="0" role="button" aria-label="Open ${esc(p.name)}" style="--card-accent:${esc(ac)}" data-reveal>
+    <article class="project-card" data-pidx="${i}" data-tags="${esc(splitList(p.tags).join('|'))}" style="--card-accent:${esc(ac)}" data-reveal>
       ${media}
       <div class="project-body">
         <div class="project-icon"${showMedia ? '' : ' style="position:static;margin-bottom:1rem"'}>${renderIconMarkup(p, '💻')}</div>
         <div class="project-meta">${meta}</div>
-        <h3 class="project-name">${nameHTML(p.name)}</h3>
+        <h3 class="project-name"><a href="${esc(projectUrl(p))}">${nameHTML(p.name)}</a></h3>
         <p class="project-desc">${esc(p.shortDesc || '')}</p>
         <div class="project-footer">
           <div class="project-langs">${langs}</div>
@@ -366,11 +370,13 @@ function renderProjects() {
   // 4 regular cards sit in one compact row of four instead of 3 + 1
   const regular = state.projects.filter(p => !p.featured).length;
   grid.classList.toggle('cols-4', regular === 4);
-  // event delegation keeps this immune to any special characters in content
+  // the whole card opens the project; its name is the real link, for
+  // keyboards, middle-clicks and search engines
   $$('.project-card', grid).forEach(card => {
-    const open = () => openProject(parseInt(card.dataset.pidx, 10));
-    card.addEventListener('click', e => { if (!e.target.closest('[data-open-project]')) open(); });
-    card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); open(); } });
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button') || getSelection().toString()) return;
+      openProject(parseInt(card.dataset.pidx, 10));
+    });
   });
   applyProjectFilter(false);
 }
@@ -394,6 +400,13 @@ function applyProjectFilter(animate) {
 }
 
 // ═══════════════ RENDER: CONTACT ═══════════════
+// line icons for the usual contact types; anything else keeps its emoji
+const svgIcon = d => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const CONTACT_ICONS = {
+  discord: svgIcon('<path d="M4 5h16v11H10l-6 4z"/><path d="M9 10.5h.01M15 10.5h.01"/>'),
+  email: svgIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>'),
+  github: svgIcon('<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-7 3-11 8.5"/>')
+};
 function renderContact() {
   const el = $('#contact-links');
   // Each link has an action set in the admin: 'open' goes straight to the
@@ -402,7 +415,7 @@ function renderContact() {
   el.innerHTML = state.contact.map((c, i) => {
     const href = c.action === 'open' ? contactHref(c.value) : null;
     const shown = String(c.value || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/^mailto:/i, '');
-    const inner = `<span class="contact-icon" aria-hidden="true">${esc(c.icon || '🔗')}</span>
+    const inner = `<span class="contact-icon" aria-hidden="true">${CONTACT_ICONS[String(c.label).toLowerCase()] || esc(c.icon || '🔗')}</span>
       <span class="contact-text"><span class="contact-label">${esc(c.label)}</span><span class="contact-value">${esc(shown)}</span></span>`;
     if (href) {
       const ext = /^https?:/i.test(href);
@@ -465,25 +478,27 @@ function trapFocus(container, e) {
 
 // ═══════════════ PROJECT DETAIL ═══════════════
 let pmIndex = -1;
-let pmReturnFocus = null;
 let pmDemo = null;
 const pmGal = { items: [], idx: 0 };
 
+// On the homepage this goes to the project's page; on that page it fills
+// the page in. opts.section ('demo' | 'video') jumps to that part of it.
 function openProject(i, opts) {
   const o = opts || {};
   const p = state.projects[i];
   if (!p) return;
-  const overlay = $('#pm-overlay'), sheet = $('#pm-sheet');
-  const wasOpen = !overlay.hidden;
+  if (projectSlug(p) !== PAGE) { location.href = projectUrl(p, o.section || ''); return; }
   pmIndex = i;
   const ac = p.accentColor || '#8b84ff';
-  sheet.style.setProperty('--ac', ac);
+  $('#main').style.setProperty('--ac', ac);
 
   // header
   $('#pm-icon').innerHTML = renderIconMarkup(p, '💻');
   $('#pm-title').textContent = p.name;
+  $('#pm-lede').textContent = p.shortDesc || '';
   const st = statusInfo(p);
-  $('#pm-sub').innerHTML = `<span class="${st.cls}"><i class="badge-dot"></i>${st.text}</span>${p.year ? `<span>· ${esc(p.year)}</span>` : ''}${p.role ? `<span>· ${esc(p.role)}</span>` : ''}`;
+  $('#pm-sub').innerHTML = [`<span class="${st.cls}"><i class="badge-dot"></i>${st.text}</span>`, p.year && esc(p.year), p.role && esc(p.role)]
+    .filter(Boolean).map(s => `<span>${s}</span>`).join('');
 
   // gallery
   pmGal.items = (p.images || []).slice();
@@ -491,16 +506,16 @@ function openProject(i, opts) {
   renderPMGallery(true);
 
   // description
-  $('#pm-desc').innerHTML = (p.fullDesc || esc(p.shortDesc || '')).replace(/\n/g, '<br>') || '<span style="color:var(--muted);font-style:italic">No description yet.</span>';
+  $('#pm-desc').innerHTML = (p.fullDesc || esc(p.shortDesc || '')).replace(/\n/g, '<br>');
 
   // showcase video
-  const vSec = $('#pm-video-sec');
+  const vSec = $('#video');
   vSec.hidden = !youtubeId(p.videoUrl);
-  $('#pm-video').innerHTML = vSec.hidden ? '' : ytHTML(p.videoUrl, p.name + ' · showcase');
+  $('#pm-video').innerHTML = vSec.hidden ? '' : ytHTML(p.videoUrl, p.name + ', showcase video');
 
   // interactive demo
   if (pmDemo) { pmDemo.destroy(); pmDemo = null; }
-  const dSec = $('#pm-demo-sec');
+  const dSec = $('#demo');
   const pDemo = p.demo && DEMOS[p.demo] ? DEMOS[p.demo]() : null;
   dSec.hidden = !pDemo;
   if (pDemo) pmDemo = pDemo.mount($('#pm-demo'));
@@ -519,73 +534,21 @@ function openProject(i, opts) {
   $('#pm-highlights').innerHTML = hl.map(h => `<li>${esc(h)}</li>`).join('');
   $('#pm-tags').innerHTML = splitList(p.langs).map(t => `<span class="tag">${esc(t)}</span>`).join('');
 
-  const links = $('#pm-links');
-  links.innerHTML = '';
-  if (p.link) {
-    const a = document.createElement('a');
-    a.className = 'pm-link filled';
-    a.href = p.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.innerHTML = `${esc(linkLabel(p.link))} ${extIcon}`;
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.className = 'pm-link ghost';
-    copyBtn.textContent = 'Copy project link';
-    copyBtn.addEventListener('click', () => copyText(p.link, 'Link'));
-    links.append(a, copyBtn);
-  }
+  // links: the main one, any extras, then copying this page's address
+  const links = [p.link && [linkLabel(p.link), p.link], ...(p.links || [])].filter(l => l && l[1]);
+  $('#pm-links').innerHTML = links.map(([label, url], j) =>
+    `<a class="btn ${j ? 'btn-outline' : 'btn-primary pm-main-link'}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${extIcon}</a>`).join('') +
+    `<button type="button" class="btn btn-outline" id="pm-share">${copyIcon} Copy page link</button>`;
 
-  // prev / next
+  // previous / next project
   const n = state.projects.length;
   const prev = state.projects[(i - 1 + n) % n], next = state.projects[(i + 1) % n];
   $('#pm-footer').innerHTML = n > 1 ? `
-    <button type="button" class="pm-foot-btn prev" data-go="-1"><span class="pm-foot-arrow">←</span><span><span class="pm-foot-dir">Previous</span><span class="pm-foot-name">${esc(prev.name)}</span></span></button>
-    <button type="button" class="pm-foot-btn next" data-go="1"><span><span class="pm-foot-dir">Next</span><span class="pm-foot-name">${esc(next.name)}</span></span><span class="pm-foot-arrow">→</span></button>` : '';
-  $('#pm-prev').hidden = $('#pm-next').hidden = n < 2;
+    <a class="pm-foot-btn prev" href="${esc(projectUrl(prev))}"><span class="pm-foot-arrow" aria-hidden="true">←</span><span><span class="pm-foot-dir">Previous project</span><span class="pm-foot-name">${esc(prev.name)}</span></span></a>
+    <a class="pm-foot-btn next" href="${esc(projectUrl(next))}"><span><span class="pm-foot-dir">Next project</span><span class="pm-foot-name">${esc(next.name)}</span></span><span class="pm-foot-arrow" aria-hidden="true">→</span></a>` : '';
 
-  // show
-  if (!wasOpen) {
-    pmReturnFocus = document.activeElement;
-    overlay.hidden = false;
-    overlay.classList.remove('closing');
-    lockScroll();
-    sheet.focus({ preventScroll: true });
-  } else {
-    sheet.classList.remove('swap'); void sheet.offsetWidth;
-  }
-  const scroller = $('#pm-scroll');
-  scroller.scrollTop = 0;
-  if (o.section) {
-    const target = o.section === 'demo' ? $('#pm-demo-sec') : o.section === 'video' ? $('#pm-video-sec') : null;
-    if (target && !target.hidden) setTimeout(() => scroller.scrollTo({ top: target.offsetTop - 16, behavior: 'smooth' }), 380);
-  }
-
-  // shareable URL: #/work/<slug>
-  const hash = '#/work/' + projectSlug(p);
-  if (o.push !== false && location.hash !== hash) {
-    if (wasOpen) history.replaceState({ svrModal: true }, '', hash);
-    else history.pushState({ svrModal: true }, '', hash);
-  }
   document.title = `${p.name} · Samo_VR`;
-}
-
-function closeProject(fromPop) {
-  const overlay = $('#pm-overlay');
-  if (overlay.hidden) return;
-  if (!fromPop && history.state && history.state.svrModal) { history.back(); return; } // popstate closes it
-  if (!fromPop && /^#\/work\//.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-  closeTabModal(true);
-  overlay.classList.add('closing');
-  setTimeout(() => {
-    overlay.hidden = true;
-    overlay.classList.remove('closing');
-    if (pmDemo) { pmDemo.destroy(); pmDemo = null; }
-    $('#pm-media').innerHTML = '';
-    $('#pm-video').innerHTML = '';
-    unlockScroll();
-    if (pmReturnFocus && document.contains(pmReturnFocus)) pmReturnFocus.focus({ preventScroll: true });
-  }, 200);
-  document.title = 'Samo_VR · Systems & Graphics Programmer';
-  pmIndex = -1;
+  if (o.section) setTimeout(() => { const t = $('#' + o.section); if (t && !t.hidden) scrollToId(t); }, 300);
 }
 
 function stepProject(dir) {
@@ -594,21 +557,27 @@ function stepProject(dir) {
   openProject((pmIndex + dir + n) % n);
 }
 
+// Homepage: links from the old site (#/work/<slug>/<system>) go to the
+// project's own page. Project page: #<system> opens that system.
 function routeFromHash() {
-  const m = location.hash.match(/^#\/work\/([\w-]+)(?:\/([\w-]+))?/);
-  if (m) {
-    const i = state.projects.findIndex(p => projectSlug(p) === m[1]);
-    if (i >= 0) {
-      if (pmIndex !== i || $('#pm-overlay').hidden) openProject(i, { push: false });
-      const ti = m[2] ? (state.projects[i].tabs || []).findIndex(t => systemSlug(t) === m[2]) : -1;
-      if (ti >= 0) openTabModal(state.projects[i].tabs[ti], state.projects[i].accentColor, { project: state.projects[i].name, tabs: state.projects[i].tabs, index: ti, pi: i, push: false });
-      else closeTabModal(true);
-      return true;
-    }
-  } else if (!$('#pm-overlay').hidden) {
-    closeProject(true);
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!PAGE) {
+    const m = h.match(/^\/work\/([\w-]+)(?:\/([\w-]+))?/);
+    const i = m ? findProject(m[1]) : -1;
+    if (i < 0) return false;
+    const p = state.projects[i];
+    // a system can list the slugs it had on the old site in "aliases"
+    const tab = m[2] && (p.tabs || []).find(t => systemSlug(t) === m[2] || (t.aliases || []).includes(m[2]));
+    location.replace(projectUrl(p, tab ? systemSlug(tab) : ""));
+    return true;
   }
-  return false;
+  const p = state.projects[pmIndex];
+  if (!p) return false;
+  if (h === 'demo' || h === 'video') { closeTabModal(true); openProject(pmIndex, { section: h }); return true; }
+  const ti = (p.tabs || []).findIndex(t => systemSlug(t) === h);
+  if (ti >= 0) openTabModal(p.tabs[ti], p.accentColor, { project: p.name, tabs: p.tabs, index: ti, pi: pmIndex, push: false });
+  else closeTabModal(true);
+  return ti >= 0;
 }
 
 function renderPMGallery(fresh) {
@@ -645,7 +614,8 @@ function renderPMGallery(fresh) {
   $('.gal-count', wrap).textContent = `${pmGal.idx + 1} / ${items.length}`;
   $$('.gal-thumb', wrap).forEach((t, j) => t.classList.toggle('active', j === pmGal.idx));
   const active = $('.gal-thumb.active', wrap);
-  if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // scroll only the thumbnail strip, never the page
+  if (active) { const s = active.parentElement, a = active.getBoundingClientRect(), b = s.getBoundingClientRect(); s.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }
 }
 function pmGalleryNav(dir) {
   if (pmGal.items.length < 2) return;
@@ -660,7 +630,7 @@ function renderPMSystems(p, ac) {
   if (!tabs.length) { wrap.innerHTML = ''; return; }
   wrap.innerHTML = `
     <div class="pd-systems-head">
-      <h3 class="pm-label">Systems <span class="pd-systems-count">${tabs.length}</span></h3>
+      <h2 class="pm-label">Systems</h2>
       <div class="pd-systems-hint">Open a system to see how it works</div>
     </div>
     <div class="pd-tabs-row"></div>`;
@@ -682,14 +652,13 @@ function renderPMSystems(p, ac) {
     const vids = (tab.images || []).filter(isVideoSrc).length;
     const badges = [
       tab.latest ? '<span class="pd-tab-badge pd-tab-new">New</span>' : '',
-      tab.demo ? '<span class="pd-tab-badge">◉ Live demo</span>' : '',
-      youtubeId(tab.videoUrl) ? '<span class="pd-tab-badge">▶ Video</span>' : '',
-      vids ? `<span class="pd-tab-badge">◉ ${vids} clip${vids > 1 ? 's' : ''}</span>` : '',
-      imgCount - vids ? `<span class="pd-tab-badge">🖼 ${imgCount - vids} ${imgCount - vids === 1 ? 'screenshot' : 'screenshots'}</span>` : ''
+      tab.demo ? '<span class="pd-tab-badge">Live demo</span>' : '',
+      youtubeId(tab.videoUrl) ? '<span class="pd-tab-badge">Video</span>' : '',
+      vids ? `<span class="pd-tab-badge">${vids} clip${vids > 1 ? 's' : ''}</span>` : '',
+      imgCount - vids ? `<span class="pd-tab-badge">${imgCount - vids} ${imgCount - vids === 1 ? 'screenshot' : 'screenshots'}</span>` : ''
     ].join('');
 
     btn.innerHTML = `
-      <span class="pd-tab-index">${String(ti + 1).padStart(2, '0')}</span>
       <span class="pd-tab-main">
         <span class="pd-tab-title">${esc(tab.title)}</span>
         ${teaser ? `<span class="pd-tab-teaser">${esc(teaser)}</span>` : ''}
@@ -712,7 +681,7 @@ function openLB(imgs, idx) {
   renderLB();
   const o = $('#lb-overlay');
   if (o.hidden) { o.hidden = false; lockScroll(); $('#lb-close-btn').focus({ preventScroll: true }); }
-  $$('#pm-overlay video, #tab-modal-overlay video').forEach(v => v.pause()); // one clip at a time
+  $$('#main video, #tab-modal-overlay video').forEach(v => v.pause()); // one clip at a time
 }
 function renderLB() {
   const src = lbImgs[lbIdx];
@@ -732,7 +701,7 @@ function closeLB() {
   o.hidden = true;
   $('#lb-stage').innerHTML = '';
   unlockScroll();
-  $$('#pm-overlay video, #tab-modal-overlay video').forEach(v => { if (v.offsetParent) v.play().catch(() => {}); });
+  $$('#main video, #tab-modal-overlay video').forEach(v => { if (v.offsetParent) v.play().catch(() => {}); });
 }
 
 // ═══════════════ SYSTEM DETAIL MODAL ═══════════════
@@ -818,10 +787,10 @@ function openTabModal(tab, ac, ctx) {
   videoEl.hidden = !youtubeId(tab.videoUrl);
   videoEl.innerHTML = videoEl.hidden ? '' : `<div class="tm-label">Showcase video</div>${ytHTML(tab.videoUrl, tab.title + ' · showcase')}`;
 
-  // shareable link: #/work/<project>/<system>
+  // shareable link: /work/<project>/#<system>
   if (tmCtx.pi !== undefined && ctx && ctx.push !== false) {
-    const hash = `#/work/${projectSlug(state.projects[tmCtx.pi])}/${systemSlug(tab)}`;
-    if (location.hash !== hash) history.replaceState(history.state, '', hash);
+    const hash = '#' + systemSlug(tab);
+    if (location.hash !== hash) history.replaceState(history.state, '', location.pathname + hash);
   }
   document.getElementById('tm-share').hidden = tmCtx.pi === undefined;
 
@@ -878,9 +847,7 @@ function closeTabModal(fromRoute) {
   $('#tab-modal-video').innerHTML = '';
   if (tmDemo) { tmDemo.destroy(); tmDemo = null; }
   // back to the project's own link
-  if (fromRoute !== true && tmCtx && tmCtx.pi !== undefined && !$('#pm-overlay').hidden) {
-    history.replaceState(history.state, '', '#/work/' + projectSlug(state.projects[tmCtx.pi]));
-  }
+  if (fromRoute !== true && location.hash) history.replaceState(history.state, '', location.pathname);
   unlockScroll();
   if (o._returnFocus && document.contains(o._returnFocus)) o._returnFocus.focus({ preventScroll: true });
 }
@@ -891,10 +858,10 @@ let cmdkItems = [], cmdkSel = 0, cmdkReturn = null;
 
 function cmdkSource() {
   const items = [];
-  const sec = (label, id, icon) => items.push({ group: 'Jump to', label, icon, hint: '#' + id, run: () => scrollToId(id) });
+  const sec = (label, id, icon) => items.push({ group: 'Jump to', label, icon, hint: '#' + id, run: () => (PAGE ? (location.href = '/#' + id) : scrollToId(id)) });
   sec('Home', 'top', '⌂'); sec('About', 'about', '01'); sec('Work', 'projects', '02'); sec('Experience', 'experience', '03');
   sec('Skills', 'skills', '04');
-  if ((state.settings || {}).terminalEnabled) sec('Terminal', 'terminal-section', '05');
+  if (!PAGE && (state.settings || {}).terminalEnabled) sec('Terminal', 'terminal-section', '05');
   sec('Contact', 'contact', '06');
   state.projects.forEach((p, i) => items.push({ group: 'Projects', label: p.name, iconHTML: renderIconMarkup(p, '💻'), hint: splitList(p.tags).join(' · '), run: () => openProject(i) }));
   state.projects.forEach((p, i) => (p.tabs || []).forEach((t, ti) => items.push({
@@ -904,7 +871,7 @@ function cmdkSource() {
     const href = c.action === 'open' ? contactHref(c.value) : null;
     items.push({ group: 'Actions', label: href ? `Open ${c.label}` : `Copy ${c.label}`, icon: c.icon || '🔗', hint: c.value, run: () => (href ? window.open(href, '_blank', 'noopener') : copyText(c.value, c.label)) });
   });
-  if ((state.settings || {}).terminalEnabled) items.push({ group: 'Actions', label: 'Open the terminal', icon: '>_', run: () => { scrollToId('terminal-section'); setTimeout(() => Terminal.focus(), 900); } });
+  if (!PAGE && (state.settings || {}).terminalEnabled) items.push({ group: 'Actions', label: 'Open the terminal', icon: '>_', run: () => { scrollToId('terminal-section'); setTimeout(() => Terminal.focus(), 900); } });
   items.push({ group: 'Actions', label: 'Copy link to this page', icon: '🔗', run: () => copyText(location.origin + location.pathname, 'Link') });
   return items;
 }
@@ -1102,12 +1069,9 @@ function initEasterEggs() {
 
 // ═══════════════ STATIC CONTROLS & KEYBOARD ═══════════════
 function wireStaticControls() {
-  $('#pm-overlay').addEventListener('click', e => { if (e.target.id === 'pm-overlay') closeProject(); });
-  $('#pm-close').addEventListener('click', () => closeProject());
-  $('#pm-prev').addEventListener('click', () => stepProject(-1));
-  $('#pm-next').addEventListener('click', () => stepProject(1));
-  $('#pm-share').addEventListener('click', () => copyText(location.origin + location.pathname + '#/work/' + projectSlug(state.projects[pmIndex]), 'Project link'));
-  $('#pm-footer').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) stepProject(parseInt(b.dataset.go, 10)); });
+  document.addEventListener('click', e => {
+    if (e.target.closest('#pm-share')) copyText(location.origin + location.pathname, 'Page link');
+  });
 
   $('#lb-overlay').addEventListener('click', e => { if (e.target.id === 'lb-overlay' || e.target.id === 'lb-stage') closeLB(); });
   $('#lb-close-btn').addEventListener('click', closeLB);
@@ -1127,7 +1091,7 @@ function wireStaticControls() {
   $$('#footer-cmdk kbd').forEach(k => { k.textContent = kbd; });
 
   // copy buttons in the hero Properties pane
-  $('#code-props').addEventListener('click', e => {
+  $('#code-props')?.addEventListener('click', e => {
     const b = e.target.closest('[data-copy-contact]');
     if (!b) return;
     const c = state.contact[parseInt(b.dataset.copyContact, 10)];
@@ -1173,11 +1137,9 @@ function wireStaticControls() {
       else if (e.key === 'Tab') trapFocus($('#tab-modal-box'), e);
       return;
     }
-    if (!$('#pm-overlay').hidden) {
-      if (e.key === 'Escape') closeProject();
-      else if (e.key === 'Tab') trapFocus($('#pm-sheet'), e);
-      else if (!typing && e.key === 'ArrowLeft') pmGalleryNav(-1);
-      else if (!typing && e.key === 'ArrowRight') pmGalleryNav(1);
+    // project page: arrow keys step through the screenshots
+    if (PAGE && !typing && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest('[role="tablist"]')) {
+      pmGalleryNav(e.key === 'ArrowLeft' ? -1 : 1);
       return;
     }
     if (e.key === 'Escape' && $('#mobile-menu').classList.contains('open')) { SVR.closeMenu(); return; }
@@ -1195,7 +1157,7 @@ PREVIEW.listen((k, v) => {
   if (!(k in state) || v == null) return;
   state[k] = v;
   renderAll();
-  if (k === 'settings') Terminal.reset({ state, openProject, glitch: triggerGlitch });
+  if (k === 'settings' && !PAGE) Terminal.reset({ state, openProject, glitch: triggerGlitch });
   if (SVR.fx) SVR.fx.refresh();
 });
 
@@ -1211,13 +1173,18 @@ function renderTexts() {
 function renderAll() {
   checkLockdown();
   renderTexts();
-  renderHero();
-  renderMarquee();
-  renderAbout();
-  renderProjectFilterBar();
-  renderProjects();
-  renderExperience();
-  renderSkills();
+  if (PAGE) {
+    const i = findProject(PAGE);
+    if (i >= 0) openProject(i);
+  } else {
+    renderHero();
+    renderMarquee();
+    renderAbout();
+    renderProjectFilterBar();
+    renderProjects();
+    renderExperience();
+    renderSkills();
+  }
   renderContact();
 }
 
@@ -1225,6 +1192,6 @@ renderAll();
 wireStaticControls();
 initNav();
 initEasterEggs();
-Terminal.init({ state, openProject, glitch: triggerGlitch });
-// deep link straight into a project (#/work/<slug>)
+if (!PAGE) Terminal.init({ state, openProject, glitch: triggerGlitch });
+// old links (#/work/<slug>) on the homepage, #<system> on a project page
 SVR.deepLinked = routeFromHash();

@@ -1,8 +1,7 @@
 /* ════════════════════════════════════════════════
    FX - the motion layer for index.html
    Smooth scrolling (Lenis), scroll reveals, the intro, hero entrance,
-   the self-typing code card, marquee, timeline progress and pointer
-   effects. Everything here is optional polish: with JS off, reduced
+   the self-typing code card, marquee and timeline progress. Everything here is optional polish: with JS off, reduced
    motion, or a missing library, the page still renders fully.
    ════════════════════════════════════════════════ */
 
@@ -10,7 +9,6 @@
   const S = state.settings || {};
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const G = window.gsap && window.ScrollTrigger ? window.gsap : null;
   const EASE = 'cubic-bezier(.16,1,.3,1)';
   if (G) G.registerPlugin(ScrollTrigger);
@@ -144,6 +142,7 @@
     clearTimeout(cardTimer);
     const snippets = ((state.settings || {}).heroCode || []).filter(s => s && s.code);
     const tabs = $('#code-tabs'), body = $('#code-body'), pre = $('#code-pre'), props = $('#code-props');
+    if (!tabs) return;
     const langEl = $('#code-lang'), posEl = $('#code-pos'), okEl = $('#code-ok');
     const files = [{ file: 'Properties', props: true }].concat(snippets);
     tabs.innerHTML = files.map((s, i) => `<button type="button" class="code-tab${s.props ? ' code-tab-props' : ''}" role="tab" data-i="${i}" data-lang="${esc(s.lang || '')}" aria-selected="false">${s.props ? '<img src="images/logo.svg" width="12" height="12" alt="">' : '<i></i>'}${esc(s.file)}</button>`).join('');
@@ -208,7 +207,7 @@
 
   // ═══════════════ INTRO + HERO ENTRANCE ═══════════════
   function runIntro(done) {
-    let skip = !S.heroReveal || reduced || SVR.deepLinked || S.lockdown;
+    let skip = !!PAGE || !S.heroReveal || reduced || SVR.deepLinked || S.lockdown;
     try { if (sessionStorage.getItem('svr_intro_done')) skip = true; } catch {}
     if (skip) return done(false);
 
@@ -316,7 +315,7 @@
     })));
   }
   function heroParallax() {
-    if (!G || reduced) return;
+    if (!G || reduced || !$('.hero')) return;
     const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
     G.to('.hero-copy', { yPercent: -10, opacity: 0.2, ease: 'none', scrollTrigger: st });
     G.to('.hero-visual', { yPercent: -22, ease: 'none', scrollTrigger: { ...st } });
@@ -341,65 +340,15 @@
     top.addEventListener('click', () => scrollToId('top'));
   }
 
-  // ═══════════════ POINTER EFFECTS ═══════════════
-  function cursorGlow() {
-    const g = $('#cursor-glow');
-    if (!S.cursorEffect || !fine || reduced || !g) return;
-    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, raf = 0;
-    const loop = () => {
-      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
-      g.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-      raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.5) ? requestAnimationFrame(loop) : 0;
-    };
-    window.addEventListener('pointermove', e => {
-      tx = e.clientX; ty = e.clientY;
-      g.classList.add('on');
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => g.classList.remove('on'));
-  }
-
-  // spotlight that follows the cursor + a gentle 3D tilt on project cards
-  function cardFX() {
-    if (!fine || reduced) return;
-    $$('.project-card').forEach(card => {
-      if (card._fx) return;
-      card._fx = true;
-      const max = card.classList.contains('featured') ? 1.6 : 4.5;
-      card.addEventListener('pointermove', e => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        card.style.transform = `perspective(1000px) rotateX(${((0.5 - py) * max).toFixed(2)}deg) rotateY(${((px - 0.5) * max).toFixed(2)}deg) translateY(-4px)`;
-      });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-  }
-
-  function magnetic() {
-    if (!fine || reduced) return;
-    $$('.magnetic').forEach(b => {
-      b.addEventListener('pointermove', e => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1)}px,${((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1)}px)`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
-  }
-
   // ═══════════════ BOOT ═══════════════
   // the grid origin sits under my name; its camera settles in with the hero entrance
   const viewport = typeof HeroShader !== 'undefined' ? HeroShader.init($('#hero-canvas'), { anchor: $('.hero-name'), intro: false }) : null;
   SVR.viewport = viewport;
   observeReveals();
   scrollUI();
-  cursorGlow();
   marquee();
   scrollLinked();
   heroParallax();
-  cardFX();
-  magnetic();
   runIntro(played => heroEnter(S.heroReveal !== false && (played || !SVR.deepLinked)));
 
   const refreshTriggers = () => { if (G) ScrollTrigger.refresh(); };
@@ -410,7 +359,6 @@
   SVR.fx = {
     refresh() {
       observeReveals();
-      cardFX();
       scrollLinked();
       if (SVR.remeasureMarquee) SVR.remeasureMarquee();
       if (viewport) viewport.reaim();

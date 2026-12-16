@@ -1,6 +1,6 @@
 # Samo_VR Portfolio
 
-A static portfolio site (GitHub Pages) with a local admin dashboard. No build step: plain HTML, CSS and JavaScript, plus two small vendored libraries. 
+A static portfolio site (GitHub Pages) with a local admin dashboard. Plain HTML, CSS and JavaScript, plus two small vendored libraries. The only build step is one Node script, with no dependencies, that writes a page for every project.
 
 ## File Structure
 
@@ -9,20 +9,20 @@ A static portfolio site (GitHub Pages) with a local admin dashboard. No build st
 ├── index.html            ← Public portfolio
 ├── admin.html            ← Admin dashboard (local editing + live preview)
 ├── 404.html              ← Not-found page (content editable from Admin)
+├── build-pages.mjs       ← Writes work/<slug>/index.html for each project, and sitemap.xml
+├── work/<slug>/          ← One page per project (generated, don't edit by hand)
 ├── robots.txt / sitemap.xml
 ├── css/
 │   ├── shared.css        ← Design tokens & shared primitives (used by all pages)
 │   ├── portfolio.css     ← Public site styles
-│   ├── medical-demo.css  ← Interactive Medical UI replica
 │   ├── samos-demo.css    ← Interactive SAM-OS terminal replica
 │   └── admin.css         ← Dashboard styles
 ├── js/
 │   ├── site-data.js      ← ALL site content (the DEFAULT object) - what Admin exports
 │   ├── shared-data.js    ← Helpers shared by every page
-│   ├── portfolio.js      ← Renders sections, project detail, lightbox, Ctrl K menu
+│   ├── portfolio.js      ← Renders the homepage, project pages, lightbox, Ctrl K menu
 │   ├── fx.js             ← Motion: smooth scroll, reveals, intro, hero, marquee
-│   ├── hero-shader.js    ← Raw WebGL/GLSL hero background: the fbm field plus an engine-style grid floor
-│   ├── medical-demo.js   ← In-browser replica of the Medical Examine System UI
+│   ├── hero-shader.js    ← Raw WebGL/GLSL hero background: an engine-style grid floor
 │   ├── samos-demo.js     ← In-browser replica of the SAM-OS terminal
 │   ├── terminal.js       ← The interactive "Poking around" shell
 │   ├── tab-format.js     ← Turns system-tab descriptions into HTML
@@ -37,6 +37,14 @@ A static portfolio site (GitHub Pages) with a local admin dashboard. No build st
 
 Everything on the site comes from the `DEFAULT` object in `js/site-data.js`. To change what's live, replace that file (Admin → Settings → Export) and push.
 
+**Project pages.** Each project has its own page at `/work/<slug>/`. The pages load the same data, so most edits show up on them without doing anything. After you **add, remove or rename a project**, or change `index.html` (nav, footer, scripts), run this once before pushing:
+
+```
+node build-pages.mjs
+```
+
+It rewrites `work/*/index.html` (titles, descriptions and share previews for each project) and `sitemap.xml`, and removes the page of a project that no longer exists.
+
 Project fields:
 
 | Field | Notes |
@@ -47,13 +55,15 @@ Project fields:
 | `langs`, `tags` | Comma-separated. Tags become the filter chips |
 | `status` | `complete` or `wip` |
 | `link` | Game / repo link. The button label adapts (Play on Roblox, View source on GitHub, …) |
+| `links` | Optional extra buttons: `[["Label", "https://…"], …]` |
 | `images` | Screenshots **or `.mp4` clips** (clips autoplay muted in the gallery) |
-| `tabs` | "Systems": title, desc (HTML or plain text), optional `videoUrl` (YouTube), images. Optional extras: `tagline`, `highlights`, `slug` (link: `/#/work/<project>/<system>`), `demo` (`"medical"` or `"samos"`), `latest` (shown as "Latest release" in About) |
+| `tabs` | "Systems": title, desc (HTML or plain text), optional `videoUrl` (YouTube), images. Optional extras: `tagline`, `highlights`, `slug` (link: `/work/<project>/#<system>`), `aliases` (old system slugs that should still open it), `demo` (`"samos"`), `latest` (shown as "Latest release" in About) |
 | `year`, `role` | Optional, shown on cards and in the detail sidebar |
 | `videoUrl` | Optional YouTube showcase, embedded click-to-play |
 | `highlights` | Optional bullet list |
 | `featured` | One project shown as the large card at the top of the grid |
-| `slug` | Optional; used in shareable links like `/#/work/medical-examine-system` |
+| `slug` | Optional; the page address, like `/work/rift/`. Changing it changes the URL, so run `node build-pages.mjs` |
+| `aliases` | Optional old slugs. Links from the old site (`/#/work/<old-slug>`) still land on the right page |
 | `demo` | Project-level replica (same values as on systems); usually you'll put demos on a system instead |
 
 Hero text, rotating role lines, stats and the code snippets typed out in the hero live under `settings.hero` and `settings.heroCode`. The hero snippets are short illustrative excerpts; swap in real code any time.
@@ -103,12 +113,12 @@ ffmpeg -i images/clip.mp4 -frames:v 1 -c:v libwebp images/clip.webp
 | Experience timeline | Admin → Experience |
 | Contact links (open or copy, per link) | Admin → Contact |
 | Interactive terminal (scripted intro, then real commands: `help`, `projects`, `open 1`, `neofetch`, …) | Admin → Interactive → Live Terminal |
-| Cursor glow, scroll reveal, hero intro, card covers, progress bar, status badge | Admin → Interactive |
+| Scroll reveal, hero intro, card covers, progress bar, status badge | Admin → Interactive |
 | Secret button + Konami code (↑↑↓↓←→←→BA) glitch | Admin → Interactive → Secret Button |
 | Site lockdown | Admin → Interactive → Site Lockdown |
 | 404 page | Admin → Settings → 404 Page |
 
-Also built in: shareable project links (`/#/work/<slug>`, back button closes the project), a command menu (`Ctrl K` / `⌘ K` / `/`), keyboard navigation in galleries and the lightbox, swipe on touch, and full `prefers-reduced-motion` support.
+Also built in: a page per project (`/work/<slug>/`, systems open from `/work/<slug>/#<system>`; old `/#/work/…` links redirect), a command menu (`Ctrl K` / `⌘ K` / `/`), keyboard navigation in galleries and the lightbox, swipe on touch, and full `prefers-reduced-motion` support.
 
 ## Site Lockdown
 
@@ -120,7 +130,7 @@ GitHub Pages serves `404.html` for any URL that doesn't exist, at any depth. All
 
 ## Updating code (not just content)
 
-Every CSS/JS link in `index.html`, `admin.html` and `404.html` ends in `?v=…`. When you change any CSS or JS file, change that value (e.g. `?v=20261108a` → `?v=20261115a`) in all three pages. Otherwise visitors' browsers can keep old cached files for a few minutes and mix them with the new page, which breaks the layout. Replacing only `site-data.js` doesn't need this.
+Every CSS/JS link in `index.html`, `admin.html` and `404.html` ends in `?v=…`. When you change any CSS or JS file, change that value (e.g. `?v=20261216a` → `?v=20261220a`) in all three pages, then run `node build-pages.mjs` so the project pages pick it up. Otherwise visitors' browsers can keep old cached files for a few minutes and mix them with the new page, which breaks the layout. Replacing only `site-data.js` doesn't need this.
 
 ## Deploying
 

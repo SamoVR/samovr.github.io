@@ -1,64 +1,22 @@
 /* ════════════════════════════════════════════════
    SITE DATA - everything shown on the website
    Edit it in admin.html, click Export, and replace this file with the
-   downloaded one. (Hand-editing is fine too.)
+   downloaded one. (Hand-editing is fine too.) After adding, removing or
+   renaming a project, run `node build-pages.mjs` so it gets its own page.
    ════════════════════════════════════════════════ */
 
 // ── DEFAULT CONTENT ──
 // Project fields: name, slug, icon / iconType / iconImg, accentColor, shortDesc,
 // fullDesc (HTML), langs, tags, status ('complete' | 'wip'), link, images,
 // tabs (systems). Optional extras: year, role, featured, videoUrl (YouTube
-// showcase), highlights (bullet list), demo ('medical' | 'samos' mounts an
-// interactive replica).
+// showcase), highlights (bullet list), links (more buttons: [label, url]),
+// aliases (old slugs that should still reach this project), demo ('samos'
+// mounts an interactive replica).
 // Systems (tabs) take: title, desc, images, videoUrl, and optionally slug,
 // tagline, highlights, demo, latest (shown as "Latest release" on the page).
 // Image paths may also point at .mp4 clips; they play inline, muted and looped.
 const DEFAULT = {
   "projects": [
-    {
-      "name": "RIFT | Render Engine",
-      "slug": "rift-render-engine",
-      "icon": "🎮",
-      "iconType": "image",
-      "iconImg": "images/riftlogo.webp",
-      "accentColor": "#7f77dd",
-      "shortDesc": "My own 3D scene editor and real-time renderer, written from scratch in C++ and OpenGL.",
-      "fullDesc": "<p>RIFT started as a school project and kept growing until it was a full render engine with its own scene editor. I built it alone in C++, with OpenGL for rendering, ImGui for the interface, json for scene files and stb_image for textures.</p><p>It has a scene hierarchy, transform controls for position, rotation and scale, texture mapping, an animation timeline with keyframe curves, a property inspector, and scene saving and loading. I wrote every system myself, because the whole point was to learn how an engine works on the inside.</p>",
-      "langs": "C++, OpenGL, GLSL, ImGui",
-      "tags": "Graphics, Tools",
-      "status": "complete",
-      "role": "Solo developer",
-      "link": "https://github.com/SamoVR/SamosCircus2/tree/master/RenderEngine",
-      "highlights": [
-        "Every system written from scratch in C++",
-        "Scene hierarchy, inspector and transform tools",
-        "Keyframe animation timeline with curves",
-        "Saves and loads whole scenes"
-      ],
-      "images": [
-        "images/rift5.webp",
-        "images/rift4.webp",
-        "images/rift3.webp"
-      ],
-      "tabs": [
-        {
-          "title": "Scene Editor",
-          "tagline": "Hierarchy, viewport and inspector",
-          "desc": "<p>The editor has an object list that shows the scene hierarchy, a 3D viewport and a property inspector. You can add, duplicate or remove objects while it runs, and each object keeps its own name, transform and texture, all editable live.</p>",
-          "images": [
-            "images/rift2.webp"
-          ]
-        },
-        {
-          "title": "Animation Timeline",
-          "tagline": "Keyframes and curves for every transform",
-          "desc": "<p>The animation timeline sits under the viewport. You key position, rotation and scale on X, Y and Z and preview the result in real time. Each curve is drawn as a coloured spline with keyframe handles you can drag.</p>",
-          "images": [
-            "images/rift1.webp"
-          ]
-        }
-      ]
-    },
     {
       "name": "The Backrooms | AdySYNC",
       "slug": "the-backrooms-adysync",
@@ -66,8 +24,8 @@ const DEFAULT = {
       "iconType": "image",
       "iconImg": "images/backroomslogo.webp",
       "accentColor": "#fbbf24",
-      "shortDesc": "A Roblox horror game where I'm the systems programmer: power, doors, protocols, terminals, medical, all of it.",
-      "fullDesc": "<p>An ongoing Roblox horror game where I'm the systems programmer. I designed and built the backend:</p><ul><li>a physics-based generator system with fuel consumption, fan physics and live status screens</li><li>a light system for global and area-specific blackouts, driven by CollectionService</li><li>a modular time door system</li><li>SAM-OS, an in-world terminal built on CMDR that runs remote door lockdowns and a protocol system with layered authorization</li><li>the Medical Examine System, a server-authoritative triage UI</li></ul><p>Every system is modular and documented, and new features plug in without touching the core logic. The write-ups below explain how they work, and you can try SAM-OS right here in your browser.</p>",
+      "shortDesc": "A Roblox horror game where I'm the systems programmer: power, lights, doors, protocols and the in-game terminal.",
+      "fullDesc": "<p>An ongoing Roblox horror game. I'm the systems programmer, which means the backend is mine:</p><ul><li>a physics-based generator system with fuel consumption, fan physics and live status screens</li><li>a light system for global and area-specific blackouts, driven by CollectionService</li><li>a modular time door system</li><li>SAM-OS, an in-world terminal built on CMDR that runs remote door lockdowns and a protocol system with layered authorization</li></ul><p>Each system is modular and documented, so new features plug in without touching the core. The server checks every action, so a modified client can't fake one. The write-ups below go through how the systems work, and SAM-OS has a replica you can type into right here.</p>",
       "langs": "Lua, Roblox Studio",
       "tags": "Game Dev, UI",
       "status": "wip",
@@ -76,10 +34,10 @@ const DEFAULT = {
       "featured": true,
       "link": "https://www.roblox.com/games/10720776665/The-Backrooms-AdySYNC",
       "highlights": [
-        "SAM-OS runs in your browser, so you can try it",
-        "Every action is checked on the server, so exploiters can't fake it",
-        "SAM-OS terminal built on CMDR",
-        "Medical system with a live triage UI"
+        "A SAM-OS replica you can try in your browser",
+        "The server checks every action",
+        "Terminal built on CMDR",
+        "Generators with fuel and fan physics"
       ],
       "images": [
         "images/backrooms1.webp",
@@ -88,41 +46,18 @@ const DEFAULT = {
         "images/backrooms4.webp"
       ],
       "tabs": [
-        /*
-        {
-          "title": "Medical Examine System",
-          "slug": "medical-examine-system",
-          "tagline": "Check another player's injuries, limb by limb, live",
-          "desc": "<p>Grab the clipboard, click another player, and once they accept you get a live readout of their injuries, limb by limb. It works like a hospital chart: the character holds the real readings, the server collects them, and the UI only shows what the server sends.</p><blockquote>The server owns everything. Clients never read character data or make decisions on their own; the server validates every request, and the examiner only ever sees what it sends.</blockquote><h3>How a session runs</h3><ol><li>The examiner clicks a highlighted player with the clipboard equipped. The server ignores self-exams, dead targets, a target who already has a pending request, and an examiner who's already in a session.</li><li>The target gets an <b>Incoming Request</b> popup with a draining timer. If they ignore it, it declines itself after 15 seconds.</li><li>Once they accept, the healing UI opens and the patient sees a \"Being examined by …\" label.</li><li>Health and condition changes stream in, and anything inside a 0.1 s window gets merged into one update.</li></ol><p>A session ends when someone closes it, either player dies or leaves, or the patient moves more than 20 studs away (checked every 1.5 s). Both clients go through the same single teardown path.</p><h3>Health rules</h3><p>Each character carries a <code>Medical</code> folder with one NumberValue per R15 body part, plus a <code>Condition</code> attribute (Bleeding, Burn, Fracture…), so new condition types need no code changes. The parts are grouped into six R6 zones, and a zone is only as healthy as its weakest part: one destroyed hand turns the whole arm black. Quick View shows the zone average instead.</p><ul><li><b>81–100%</b> white and <b>61–80%</b> yellow: Stable</li><li><b>31–60%</b> orange: Caution</li><li><b>1–30%</b> red and <b>0%</b> black: Critical</li></ul><h3>The healing UI</h3><p>Four panels re-render from the same payload: a <b>Triage Card</b>, a clickable <b>Body Diagram</b>, an <b>Overview</b> of the selected zone and a <b>Quick View</b> of every zone. The console pops in, limbs get a thicker outline on hover and flash red when they lose health, Critical labels pulse, and the Quick View bars fill while the percentages count up. All the cosmetic effects run on the client only.</p>",
-          "videoUrl": "https://www.youtube.com/watch?v=VGKnKUkq2TM",
-          "demo": "medical",
-          "highlights": [
-            "The server validates every remote call",
-            "Updates merged into 0.1 s batches",
-            "4 live panels, 6 body zones, 15 tracked parts",
-            "Shipped with full maintenance docs"
-          ],
-          "images": [
-            "images/medical5.webp",
-            "images/medical1.webp",
-            "images/medical2.webp",
-            "images/medical3.webp",
-            "images/medical4.webp"
-          ]
-        },
-        */
         {
           "title": "SAM-OS Terminal",
           "slug": "sam-os-terminal",
           "tagline": "The in-game terminal for doors, protocols and alerts",
-          "desc": "<p>SAM-OS is the in-game terminal that runs the facility: door lockdowns, security protocols and site-wide alerts. It's a retro amber CRT terminal built on <b>CMDR</b>, which I restyled and extended for the game, down to a fully custom progress line.</p><h3>Three layers</h3><ul><li><b>The terminal</b> only draws things: output, a blinking cursor, an autocomplete dropdown. It has no idea what a door is.</li><li><b>CMDR</b> checks the typed command and its arguments, then runs the command's code on the server, so nobody can unlock doors by editing their own client.</li><li><b>The door and protocol systems</b> live in the map and know how to change state, with the right animation, sound and checks.</li></ul><blockquote>Each layer only talks to the one below it, through a tag, an attribute or an event name. Adding a door or a protocol is a data change; the code stays as it is.</blockquote><h3>Remote doors</h3><p>Doors are tagged <code>RemoteDoor</code> and looked up by their <code>Codename</code> attribute, which also feeds autocomplete. A dispatch table picks the handler from the door's <code>Type</code>: <b>Heavy</b> is a slab that lifts, <b>PPR</b> slides along its own facing, and <b>EmergencyBlast</b> splits into two halves with a bell, prelocks and flashing alarms.</p><p><code>lockdown * true</code> seals the whole facility, and every door gets its own progress bar. Doors that are busy, already in that state or marked <code>Broken</code> are skipped and listed in a summary. Each door keeps its state on itself, so any number of them can move in the same frame.</p><h3>Protocols and authorization</h3><p>Protocols are site-wide alert levels from Green to Contingency. Only one can be active, so activating a new one replaces the old one. Access has two layers: a whitelist (username, then team, then group rank) decides who can run <code>protocol</code> at all, and each protocol sets its own minimum rank on top of that. Activating one just writes a level number, and the directive screens around the map react to it on their own.</p><h3>Terminals in the world</h3><p>Any model tagged <code>Terminal</code> gets a proximity prompt automatically, even if it's tagged at runtime. The GUI is built fresh on every client instead of cloned, so each player gets live animations (scan sweep, pulsing status, session clock), and a single <code>THEME</code> table drives the whole look.</p>",
+          "desc": "<p>SAM-OS is the in-game terminal that runs the facility: door lockdowns, security protocols and site-wide alerts. It's a retro amber CRT terminal built on <b>CMDR</b>, which I restyled and extended for the game, down to a custom progress line.</p><h3>Three layers</h3><ul><li><b>The terminal</b> only draws things: output, a blinking cursor, an autocomplete dropdown. It has no idea what a door is.</li><li><b>CMDR</b> checks the typed command and its arguments, then runs the command's code on the server, so nobody can unlock doors by editing their own client.</li><li><b>The door and protocol systems</b> live in the map and know how to change state, with the right animation, sound and checks.</li></ul><blockquote>Each layer only talks to the one below it, through a tag, an attribute or an event name. Adding a door or a protocol is a data change; the code stays as it is.</blockquote><h3>Remote doors</h3><p>Doors are tagged <code>RemoteDoor</code> and looked up by their <code>Codename</code> attribute, which also feeds autocomplete. A dispatch table picks the handler from the door's <code>Type</code>: <b>Heavy</b> is a slab that lifts, <b>PPR</b> slides along its own facing, and <b>EmergencyBlast</b> splits into two halves with a bell, prelocks and flashing alarms.</p><p><code>lockdown * true</code> seals the whole facility, and every door gets its own progress bar. Doors that are busy, already in that state or marked <code>Broken</code> are skipped and listed in a summary. Each door keeps its state on itself, so any number of them can move in the same frame.</p><h3>Protocols and authorization</h3><p>Protocols are site-wide alert levels from Green to Contingency. Only one can be active, so activating a new one replaces the old one. Access has two layers: a whitelist (username, then team, then group rank) decides who can run <code>protocol</code> at all, and each protocol sets its own minimum rank on top of that. Activating one just writes a level number, and the directive screens around the map react to it on their own.</p><h3>Terminals in the world</h3><p>Any model tagged <code>Terminal</code> gets a proximity prompt automatically, even if it's tagged at runtime. The GUI is built fresh on every client instead of cloned, so each player gets live animations (scan sweep, pulsing status, session clock), and a single <code>THEME</code> table drives the whole look.</p>",
           "videoUrl": "https://youtu.be/IFKqM6eMltk",
           "demo": "samos",
           "highlights": [
-            "CMDR validates every command, the server runs it",
-            "Three door types behind one Open/Close dispatch table",
+            "CMDR checks every command, the server runs it",
+            "Three door types behind one dispatch table",
             "Facility-wide lockdown with a progress bar per door",
-            "Two-layer protocol authorization"
+            "Two layers of protocol authorization"
           ],
           "images": [
             "images/backrooms5.webp",
@@ -144,6 +79,84 @@ const DEFAULT = {
       ]
     },
     {
+      "name": "RIFT",
+      "slug": "rift",
+      "aliases": ["rift-render-engine"],
+      "icon": "🎮",
+      "iconType": "image",
+      "iconImg": "images/rift-logo.webp",
+      "accentColor": "#8b84ff",
+      "shortDesc": "A game engine and editor for Windows that I'm building on my own in C++ and OpenGL. You script it in Lua, the way you would in Roblox Studio.",
+      "fullDesc": "<p>RIFT is a game engine built around the workflow Roblox Studio made familiar: an Explorer, Properties, parts and Lua. You build in the editor, press Play to test as a client and a server, and turn the result into a game that runs by itself.</p><p>It started as a school project in 2025 and it's still a one-person project. I work on all of it, from the renderer and the editor to the networking and the scripting API.</p><h3>What it does</h3><ul><li><b>A Studio-style editor.</b> Move, rotate and scale with snapping, insert parts and ready-made pieces, edit every property, undo anything.</li><li><b>Lua scripting.</b> <code>workspace</code>, <code>Instance.new</code>, <code>Touched</code>, <code>TweenService</code>, <code>task.wait</code>: the API Roblox developers know, with errors that point at the line.</li><li><b>Client and server.</b> Scripts and LocalScripts, RemoteEvents and RemoteFunctions, live replication. Switch between the client's and the server's view while you play.</li><li><b>Online multiplayer.</b> One player hosts and others join by address, over the internet or a local network. Dedicated servers run with no window and no player of their own.</li><li><b>Physics.</b> Jolt Physics under the hood: falling, bouncing, welded models, moving platforms that carry players, raycasts.</li><li><b>GUI, sound and models.</b> ScreenGuis with buttons and images, positional sound, and 3D models imported from OBJ, glTF and GLB.</li><li><b>Standalone builds.</b> Build Game packs a project into its own protected game. Players unzip it and play, with nothing else to install.</li><li><b>Git built in.</b> Every project can be a repository: commit, browse history, branch, and push to GitHub from inside the editor.</li><li><b>Sandboxed scripts.</b> No file system, no network, and a time limit on runaway loops. A place from someone else opens in safe mode until you trust it.</li></ul>",
+      "langs": "C++, OpenGL, GLSL, Lua, Jolt Physics, Dear ImGui",
+      "tags": "Graphics, Tools",
+      "status": "wip",
+      "year": "2025 – now",
+      "role": "Solo developer, independent project",
+      "link": "https://github.com/SamoVR/RiftEngine/blob/main/docs/SCRIPTING.md",
+      "links": [
+        ["Editor guide", "https://github.com/SamoVR/RiftEngine/blob/main/docs/GUIDE.md"],
+        ["Changelog", "https://github.com/SamoVR/RiftEngine/blob/main/CHANGELOG.md"]
+      ],
+      "highlights": [
+        "Explorer, Properties and Lua, like Roblox Studio",
+        "Client and server, with online multiplayer",
+        "Jolt physics, GUI, sound and model import",
+        "Games build into one file that runs on its own"
+      ],
+      "images": [
+        "images/rift-canyon.webp",
+        "images/rift-editor.webp",
+        "images/rift-play.webp",
+        "images/rift-scripting.webp",
+        "images/rift-models.webp",
+        "images/rift-source-control.webp",
+        "images/rift-player.webp"
+      ],
+      "tabs": [
+        {
+          "title": "Lua Scripting",
+          "slug": "scripting",
+          "tagline": "The API Roblox developers already know",
+          "desc": "<p>Scripts live in plain <code>.lua</code> files next to the scene, so they can be edited in RIFT or in VS Code. Errors show the script and the line, and one click takes you there. This one spins a coin and gives it to whoever touches it:</p><pre><code>-- Spins, and gives a coin to whoever touches it.\nlocal coin = script.Parent\nlocal Players = game:GetService(\"Players\")\n\ngame:GetService(\"RunService\").Heartbeat:Connect(function(dt)\n    coin.CFrame = coin.CFrame * CFrame.Angles(0, dt * 2, 0)\nend)\n\ncoin.Touched:Connect(function(hit)\n    local player = Players:GetPlayerFromCharacter(hit.Parent)\n    if not player then return end\n    local coins = player.leaderstats.Coins\n    coins.Value = coins.Value + 1\n    coin:Destroy()\nend)</code></pre><h3>What's there</h3><ul><li>Scripts on the server, LocalScripts on the client</li><li>RemoteEvents, RemoteFunctions and BindableEvents</li><li>TweenService, CollectionService, DataStoreService</li><li>CFrame, Vector3, Color3, UDim2, Enum and friends</li></ul>",
+          "images": [
+            "images/rift-scripting.webp"
+          ]
+        },
+        {
+          "title": "Version History",
+          "slug": "history",
+          "tagline": "From a school project to an engine",
+          "desc": "<p>Dates are when each version was tagged.</p><ul><li><b>April 2025, a school project.</b> The first version was a scene editor and renderer in C++ and OpenGL.</li><li><b>October 2026, 0.1, the first beta.</b> RIFT moves into its own repository and becomes an engine: a Studio-style editor, Lua scripting, Jolt physics, characters, and games that run as a client and a server.</li><li><b>October 2026, 0.3.</b> Source control inside the editor: staging, diffs, branches and a history graph.</li><li><b>November 2026, 0.5.</b> Online multiplayer with dedicated servers. A world of 30,000 parts costs five times less to keep running when nothing moves.</li><li><b>November 2026, 0.6.</b> Games build into one encrypted file, bad network data can no longer crash a host, and the world gets clouds and weather.</li><li><b>November 2026, 0.7.</b> Fire, smoke and explosions that flow around parts, an effects workbench, a materials panel and inverse kinematics.</li><li><b>December 2026, 0.8.</b> A leaner engine: ledge grabs, fall damage, healing and sprinting move out of the core and into ready-made scripts.</li></ul>",
+          "images": [
+            "images/rift-source-control.webp",
+            "images/rift-player.webp"
+          ]
+        },
+        {
+          "title": "The First Version",
+          "slug": "first-version",
+          "aliases": ["scene-editor", "animation-timeline"],
+          "tagline": "The render engine and scene editor it grew out of",
+          "desc": "<p>RIFT started as a school project and kept growing until it was a full render engine with its own scene editor. I built it alone in C++, with OpenGL for rendering, ImGui for the interface, json for scene files and stb_image for textures.</p><p>It had a scene hierarchy, transform controls for position, rotation and scale, texture mapping, an animation timeline with keyframe curves, a property inspector, and scene saving and loading. I wrote every system myself, because the whole point was to learn how an engine works on the inside. Most of today's engine grew out of that code, with some major rewriting along the way.</p><h3>Scene editor</h3><p>An object list that showed the scene hierarchy, a 3D viewport and a property inspector. You could add, duplicate or remove objects while it ran, and each object kept its own name, transform and texture, all editable live.</p><h3>Animation timeline</h3><p>The timeline sat under the viewport. You keyed position, rotation and scale on X, Y and Z and previewed the result in real time. Each curve was drawn as a coloured spline with keyframe handles you could drag.</p><p><a href=\"https://github.com/SamoVR/SamosCircus2/tree/master/RenderEngine\" target=\"_blank\" rel=\"noopener noreferrer\">Source of the first version on GitHub</a></p>",
+          "images": [
+            "images/rift5.webp",
+            "images/rift4.webp",
+            "images/rift3.webp",
+            "images/rift2.webp",
+            "images/rift1.webp"
+          ]
+        },
+        {
+          "title": "Questions",
+          "slug": "faq",
+          "tagline": "Can I try it, is it free, is it made by Roblox?",
+          "desc": "<h3>Can I try it?</h3><p>Not by yourself yet. RIFT installs and updates through a custom launcher I'm building next to it, and that isn't ready to show. If you'd like to try RIFT early, <a href=\"/#contact\">send me a message</a>.</p><h3>Is RIFT free?</h3><p>Yes. RIFT is free to use, and so are the games you make with it.</p><h3>Is it made by Roblox?</h3><p>No. RIFT is an independent engine whose editor and scripting API are modelled on Roblox Studio, so the skills carry over. It is not affiliated with or endorsed by Roblox Corporation, and it does not connect to Roblox.</p><h3>Is it multiplayer?</h3><p>Yes. Games run as a client and a server with RemoteEvents and replication, like Roblox. There are no servers to find or rent: someone has to host.</p><h3>Can games be played without RIFT?</h3><p>Yes. Players unzip a built game and play it. They need no account and no installer.</p><h3>Does it run on Mac or Linux?</h3><p>Not yet. RIFT is made for Windows 10 and 11 (64-bit) with an OpenGL 3.3 graphics card, which almost every PC from the last decade has.</p>",
+          "images": []
+        }
+      ]
+    },
+    {
       "name": "SCPF | Artemis",
       "slug": "scpf-artemis",
       "icon": "🧬",
@@ -151,7 +164,7 @@ const DEFAULT = {
       "iconImg": "images/artemislogo.webp",
       "accentColor": "#d4a017",
       "shortDesc": "Actor developer and one of the main programmers on a large SCP Foundation game on Roblox.",
-      "fullDesc": "<p>I worked on Vistrim's SCPF: Artemis as an actor developer and one of the core programmers. I scripted and integrated a long list of SCP entities, SCP-610-1 (\"Flesh that Hates\") among them, and built or worked on the mining, infection, fire, fall damage, ambience, area and cloak systems.</p><p>Fall damage tracks how far your character drops on the Y axis, against configurable thresholds between 15 and 110 studs. The server decides the damage so exploiters can't get around it, and a hard landing triggers a kneeling animation on the client.</p>",
+      "fullDesc": "<p>I worked on Vistrim's SCPF: Artemis as an actor developer and one of the core programmers. I scripted and integrated a long list of SCP entities, SCP-610-1 (\"Flesh that Hates\") among them, and built or worked on the mining, infection, fire, fall damage, ambience, area and cloak systems.</p><p>Fall damage tracks how far your character drops on the Y axis, against configurable thresholds between 15 and 110 studs. The server decides the damage, so exploiters can't get around it, and a hard landing plays a kneeling animation on the client.</p>",
       "langs": "Lua, Roblox Studio",
       "tags": "Game Dev",
       "status": "complete",
@@ -160,7 +173,7 @@ const DEFAULT = {
       "link": "https://www.roblox.com/communities/16228589/Artemis-Special-Containment-Procedures-Foundation",
       "highlights": [
         "8 SCP entities scripted and integrated",
-        "Server-authoritative fall damage",
+        "Fall damage decided on the server",
         "Mining, infection, fire and cloak systems"
       ],
       "images": [
@@ -189,7 +202,7 @@ const DEFAULT = {
       "iconImg": "images/innohqlogo.webp",
       "accentColor": "#38bdf8",
       "shortDesc": "Lead programmer on an ongoing Roblox project, from small scripted events up to full game systems.",
-      "fullDesc": "<p>I've been the lead programmer on Innovation HQ 3.0 since May 2024. I'm in charge of the scripting architecture for the whole project, from simple scripted events to complete systems like doors, infection and nametags.</p><p>The game is still in active development, so everything is built to be modular and easy to extend.</p>",
+      "fullDesc": "<p>I've been the lead programmer on Innovation HQ 3.0 since May 2024. The scripting architecture for the whole project is mine, from simple scripted events to complete systems like doors, infection and nametags.</p><p>The game is still in active development, so everything is built to be modular and easy to extend.</p>",
       "langs": "Lua, Roblox Studio",
       "tags": "Game Dev",
       "status": "wip",
@@ -216,7 +229,7 @@ const DEFAULT = {
       "iconImg": "images/sspicon.webp",
       "accentColor": "#ff5c6c",
       "shortDesc": "My Roblox sandbox for the systems I build in my free time.",
-      "fullDesc": "<p>My personal Roblox place, where I put the systems and experiments I build in my free time, from gameplay mechanics to the more technical scripting stuff.</p><p>The biggest thing in it right now is the reworked Soul System, plus a HUD that ties every system in the place together.</p>",
+      "fullDesc": "<p>My personal Roblox place, where I put the systems and experiments I build in my free time, from gameplay mechanics to the more technical scripting.</p><p>The biggest thing in it right now is the reworked Soul System, plus a HUD that ties every system in the place together.</p>",
       "langs": "Lua, Roblox Studio",
       "tags": "Game Dev, Tools, UI",
       "status": "wip",
@@ -286,12 +299,12 @@ const DEFAULT = {
   "about": [
     {
       "label": "Background",
-      "content": "I've been programming for more than four years, in two worlds: native C++ applications with OpenGL, and Lua scripting on Roblox. I'm studying Computer Science, where C++ is my main language and Kotlin is next on the list. I like code that's clean, fast and documented, and I don't ship anything until it's done properly.",
+      "content": "I've been programming for over four years, in two worlds: native C++ with OpenGL, and Lua on Roblox. I'm studying Computer Science, where C++ is my main language and Kotlin is next. I like code that's fast, readable and documented, and I'd rather finish one system properly than start three.",
       "width": "full"
     },
     {
       "label": "What I focus on",
-      "content": "Game systems architecture for Roblox in Lua, real-time graphics, modular frameworks, and low-level C++.",
+      "content": "Game systems for Roblox in Lua, real-time graphics, modular frameworks and low-level C++.",
       "width": "normal"
     },
     {
@@ -307,10 +320,10 @@ const DEFAULT = {
         { "name": "Lua", "level": 92, "color": "#7f77dd" },
         { "name": "C++", "level": 82, "color": "#7f77dd" },
         { "name": "PHP", "level": 77, "color": "#7f77dd" },
+        { "name": "Python", "level": 71, "color": "#7f77dd" },
         { "name": "JavaScript", "level": 67, "color": "#7f77dd" },
         { "name": "GLSL", "level": 65, "color": "#7f77dd" },
         { "name": "C#", "level": 62, "color": "#7f77dd" },
-        { "name": "Python", "level": 71, "color": "#7f77dd" },
         { "name": "Kotlin", "level": 42, "color": "#7f77dd" }
       ]
     },
@@ -338,14 +351,14 @@ const DEFAULT = {
       "company": "The Backrooms | AdySYNC",
       "years": "2025 – now",
       "role": "Systems programmer, Roblox",
-      "desc": "I design and build the core systems for a Roblox horror game, from the ground up: a physics-based generator system with fuel consumption and fan mechanics, a modular light system for area blackouts, time doors, a protocol system with layered authorization, a terminal framework on top of the CMDR command library, and a server-authoritative medical examine system with a live triage UI. Every one of them is modular, documented and easy to extend.",
+      "desc": "I design and build the core systems for a Roblox horror game: a physics-based generator system with fuel consumption and fan mechanics, a modular light system for area blackouts, time doors, a protocol system with layered authorization, and a terminal framework on top of the CMDR command library. Each one is modular, documented and easy to extend.",
       "tags": "Lua,Roblox Studio,Game Systems,CMDR,UI,Modular Architecture"
     },
     {
       "company": "Innovation HQ 3.0",
       "years": "May 2024 – now",
       "role": "Lead programmer, Roblox",
-      "desc": "Lead programmer on an ongoing Roblox project. I'm responsible for the scripting architecture, from simple scripted events to full systems like doors, infection and nametags.",
+      "desc": "Lead programmer on an ongoing Roblox project. The scripting architecture is mine, from simple scripted events to full systems like doors, infection and nametags.",
       "tags": "Lua,Roblox Studio,Game Systems,Scripting"
     },
     {
@@ -359,7 +372,7 @@ const DEFAULT = {
       "company": "Personal projects",
       "years": "2022 – now",
       "role": "Systems and graphics programmer",
-      "desc": "Native C++ applications, mostly real-time 3D graphics with OpenGL. The biggest is RIFT, my own scene editor and renderer. It started as a school project and grew into a proper tool with scene saving and loading, animation timelines, an object hierarchy, texture mapping and a property inspector. Next to it sit lighter projects like Samo's Scripting Place, my sandbox of Roblox systems built for fun.",
+      "desc": "Native C++ applications, mostly real-time 3D graphics with OpenGL. The biggest is RIFT, which started as a school scene editor and grew into a game engine with a Studio-style editor, Lua scripting, physics and online multiplayer. Next to it sits Samo's Scripting Place, my sandbox of Roblox systems built for fun.",
       "tags": "C++,OpenGL,GLSL,ImGui,Visual Studio,Git,Lua,Roblox Studio"
     }
   ],
@@ -389,32 +402,32 @@ const DEFAULT = {
       "about": {
         "tag": "About",
         "title": "Who I am",
-        "lede": "Who I am and what I'm into."
+        "lede": "Where I come from and what I work on."
       },
       "projects": {
-        "tag": "Selected work",
+        "tag": "Work",
         "title": "Things I've built",
-        "lede": "Open any project for the full breakdown, with screenshots and videos. You can even try SAM-OS right here in your browser."
+        "lede": "Every project has its own page with screenshots, videos and write-ups of the systems behind it. SAM-OS even runs in your browser."
       },
       "experience": {
         "tag": "Experience",
         "title": "Where I've worked",
-        "lede": "Teams and projects I've written systems for, newest first."
+        "lede": "Teams I've written systems for, newest first."
       },
       "skills": {
-        "tag": "Toolbox",
+        "tag": "Skills",
         "title": "Languages and tools",
-        "lede": "What I use and how well I know it."
+        "lede": "What I use, and how well I know it."
       },
       "terminal": {
-        "tag": "A little easter egg",
-        "title": "Poking around",
-        "lede": "A real (tiny) shell. Click it and type <code>help</code>."
+        "tag": "Terminal",
+        "title": "A small shell",
+        "lede": "It's a real one, just tiny. Click it and type <code>help</code>."
       },
       "contact": {
         "tag": "Contact",
         "title": "Get in touch",
-        "lede": "I'm open to collaborations and freelance work, and always happy to talk code."
+        "lede": "I'm open to freelance work and collaborations, and always happy to talk code."
       },
       "footer": {
         "note": "Systems & Graphics Programmer"
@@ -422,32 +435,33 @@ const DEFAULT = {
     },
     "hero": {
       "eyebrow": "Systems & Graphics Programmer",
-      "bio": "I build game systems in Lua for Roblox and graphics code in C++ with OpenGL. I've been shipping real projects for more than four years, from big game systems to my own render engine, and nothing ships until it's done properly.",
+      "bio": "I build game systems in Lua for Roblox and graphics code in C++ with OpenGL. I've been at it for over four years, on Roblox games with millions of visits and on a game engine of my own.",
       "roles": [
         "write Lua by day.",
         "write C++ by night.",
-        "build systems exploiters can't touch.",
-        "document everything I ship."
+        "keep game logic on the server.",
+        "document what I build."
       ],
       "stats": [
-        { "value": "4", "suffix": "+", "label": "Years of experience" },
-        { "value": "7", "suffix": "M+", "label": "Game visits" },
+        { "value": "4", "suffix": "+", "label": "Years programming" },
+        { "value": "3", "suffix": "M+", "label": "Game visits" },
         { "auto": "projects", "label": "Projects" },
         { "auto": "systems", "label": "Systems written up" }
       ]
     },
-    // Snippets typed out by the editor card in the hero. Short, illustrative
-    // excerpts written from the project docs; swap in real code any time.
+    // Snippets typed out by the editor card in the hero. Short excerpts:
+    // the RIFT one is the engine's own example script, the others are
+    // simplified sketches of the systems described on the project pages.
     "heroCode": [
       {
-        "file": "MedicalExamineService.lua",
+        "file": "CoinScript.lua",
         "lang": "lua",
-        "code": "-- The server decides, clients just get the result.\nRequestExamine.OnServerEvent:Connect(function(examiner, target)\n\tif not isPlayer(target) or target == examiner then return end\n\tif sessions[examiner] or pending[target] then return end\n\tif not isAlive(target) then return end\n\n\tpending[target] = examiner\n\tExamineRequested:FireClient(target, examiner.Name)\nend)"
+        "code": "-- RIFT: spins, and gives a coin to whoever touches it.\nlocal coin = script.Parent\nlocal Players = game:GetService(\"Players\")\n\ngame:GetService(\"RunService\").Heartbeat:Connect(function(dt)\n\tcoin.CFrame = coin.CFrame * CFrame.Angles(0, dt * 2, 0)\nend)\n\ncoin.Touched:Connect(function(hit)\n\tlocal player = Players:GetPlayerFromCharacter(hit.Parent)\n\tif not player then return end\n\tlocal coins = player.leaderstats.Coins\n\tcoins.Value = coins.Value + 1\n\tcoin:Destroy()\nend)"
       },
       {
-        "file": "ZoneHealth.lua",
+        "file": "RemoteDoors.lua",
         "lang": "lua",
-        "code": "-- A zone is only as healthy as its weakest part.\nlocal function readZone(medical, partNames)\n\tlocal lowest, sum, count = nil, 0, 0\n\tfor _, name in partNames do\n\t\tlocal value = medical:FindFirstChild(name)\n\t\tif value then\n\t\t\tlocal hp = math.clamp(value.Value, 0, 100)\n\t\t\tlowest = math.min(lowest or hp, hp)\n\t\t\tsum, count = sum + hp, count + 1\n\t\tend\n\tend\n\tif count == 0 then return \"unknown\", \"unknown\" end\n\treturn lowest, sum / count\nend"
+        "code": "-- SAM-OS: one Open/Close per door type, picked by attribute.\nlocal handlers = {\n\tHeavy = HeavyDoor,\n\tPPR = SlidingDoor,\n\tEmergencyBlast = BlastDoor,\n}\n\nlocal function setDoor(door, open)\n\tif door:GetAttribute(\"Broken\") then return \"skipped\" end\n\tlocal handler = handlers[door:GetAttribute(\"Type\")]\n\tif not handler then return \"unknown type\" end\n\treturn handler.set(door, open)\nend"
       },
       {
         "file": "Renderer.cpp",
@@ -476,7 +490,7 @@ const DEFAULT = {
       },
       {
         "type": "out",
-        "text": "C++  · OpenGL · GLSL · Lua · Roblox Studio · Git"
+        "text": "C++, OpenGL, GLSL, Lua, Roblox Studio, Git"
       },
       {
         "type": "cmd",
@@ -491,7 +505,7 @@ const DEFAULT = {
         "text": "Compiled & Released!"
       }
     ],
-    "cursorEffect": true,
+    "cursorEffect": false,
     "lockdown": false,
     "lockdownMsg": "This portfolio is private for now. Check back soon.",
     "scrollReveal": true,
