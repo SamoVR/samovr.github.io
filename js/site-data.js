@@ -523,5 +523,5 @@ const DEFAULT = {
       "buttonLink": "/"
     }
   },
-  passHash: '432b79121752641641a11165ddb2c0e8b721e43f346acce2d802647d1bd7214a'
+  passHash: 'ae525700ade5816c4f1f74dcd5988c4af7b1212e5535e21a518eaa7b8219d0df'
 };
