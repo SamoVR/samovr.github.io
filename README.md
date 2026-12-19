@@ -128,6 +128,18 @@ Lockdown is enforced in **JavaScript**, not CSS: the wall is injected as a DOM e
 
 GitHub Pages serves `404.html` for any URL that doesn't exist, at any depth. All of its asset paths are absolute (`/css/...`) so it renders correctly on nested URLs too.
 
+It also forwards old addresses: anything under `/RiftEngine/` or `/Launcher/` (the RIFT and RIFT Launcher sites that used to live there) goes to the RIFT page, and RIFT docs links go to the same file on GitHub.
+
+## Old sites and RIFT Launcher profiles
+
+`/RiftEngine/` and `/Launcher/` used to be the GitHub Pages sites of the `SamoVR/RiftEngine` and `SamoVR/Launcher` repositories. Pages is turned off there now, so these addresses are served from this repository instead:
+
+- `RiftEngine/index.html` sends visitors to `/work/rift/`.
+- `Launcher/index.html` sends `?u=<name>` on to the profile page below, and everyone else to the RIFT page's questions.
+- `riftlauncher/` is RIFT Launcher's public profile page: `/riftlauncher/?u=<username>`. The launcher opens it from Profile > Open the web page. It asks Supabase (`public_profile_view`) only about players who turned their public page on. Without a username it goes to the RIFT page.
+
+If Pages is ever turned back on in one of those repositories, its site takes over that address again and these files stop being used.
+
 ## Updating code (not just content)
 
 Every CSS/JS link in `index.html`, `admin.html` and `404.html` ends in `?v=…`. When you change any CSS or JS file, change that value (e.g. `?v=20261216a` → `?v=20261220a`) in all three pages, then run `node build-pages.mjs` so the project pages pick it up. Otherwise visitors' browsers can keep old cached files for a few minutes and mix them with the new page, which breaks the layout. Replacing only `site-data.js` doesn't need this.

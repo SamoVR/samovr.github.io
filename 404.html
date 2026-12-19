@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 - Samo_VR</title>
 <meta name="robots" content="noindex">
+<script>
+  // The RIFT and RIFT Launcher sites used to live at /RiftEngine/ and /Launcher/.
+  // Old links into them go to where those things are now.
+  (function () {
+    var p = location.pathname, m;
+    if ((m = /^\/riftengine\/(docs\/[^?#]+|CHANGELOG\.md)$/i.exec(p))) location.replace('https://github.com/SamoVR/RiftEngine/blob/main/' + m[1]);
+    else if (/^\/riftengine(\/|$)/i.test(p)) location.replace('/work/rift/');
+    else if (/^\/(launcher|riftlauncher)(\/|$)/i.test(p)) location.replace(new URLSearchParams(location.search).get('u') ? '/riftlauncher/' + location.search : '/work/rift/#faq');
+  })();
+</script>
 <meta name="theme-color" content="#08080b">
 <!-- GitHub Pages serves this page for any missing URL, at any depth, so
      every asset path here is absolute (from the site root). -->

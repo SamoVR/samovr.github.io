@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIFT Launcher</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://samovr.github.io/work/rift/">
+<!-- The old RIFT Launcher site lived here. Launchers up to 2026.12.19 open
+     public profiles at /Launcher/?u=<name>, so the query string is kept. -->
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    location.replace(q.get('u') ? '/riftlauncher/' + location.search : '/work/rift/#faq');
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/work/rift/#faq"></noscript>
+</head>
+<body>
+<p><a href="/work/rift/#faq">This page has moved.</a></p>
+</body>
+</html>
