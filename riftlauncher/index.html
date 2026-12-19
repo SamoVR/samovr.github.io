@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://ymicynuphdgtcqsvmdxr.supabase.co; connect-src https://ymicynuphdgtcqsvmdxr.supabase.co; base-uri 'none'; form-action 'none'">
+<title>RIFT Launcher</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080b">
+<meta name="color-scheme" content="dark">
+<!-- RIFT Launcher's public profile page: /riftlauncher/?u=<username>.
+     The launcher opens it from Profile > Open the web page. Without a
+     username it sends visitors to the RIFT page. -->
+<script src="profile.js"></script>
+<link rel="icon" href="/images/rift-launcher-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/shared.css?v=20261219">
+<link rel="stylesheet" href="profile.css?v=20261219">
+</head>
+<body>
+<main id="profile" class="profile">
+  <div class="profile-cover" id="cover"><img id="cover-art" alt="" hidden></div>
+  <nav class="profile-nav">
+    <span class="brand"><img src="/images/rift-launcher-lockup.svg" alt="RIFT Launcher" width="134" height="28"></span>
+  </nav>
+
+  <div class="loading" id="loading" aria-live="polite"><span class="sr">Loading profile</span></div>
+
+  <article id="card" class="profile-sheet" hidden>
+    <header class="profile-head">
+      <div class="avatar" id="avatar"></div>
+      <div class="profile-id">
+        <h1 id="name"></h1>
+        <p class="handle" id="handle"></p>
+        <p class="status" id="status"></p>
+        <p class="bio" id="bio"></p>
+      </div>
+      <div class="profile-level"><div class="level-ring" id="ring"><b id="level"></b></div><span id="tier"></span></div>
+    </header>
+    <dl class="profile-stats" id="stats"></dl>
+    <div class="profile-grid">
+      <div>
+        <section id="favorite-block" hidden><h2>Favorite game</h2><div class="favorite" id="favorite"><div class="favorite-art"><img id="favorite-art" alt=""><img id="favorite-logo" class="favorite-logo" alt="" hidden></div><div><b id="favorite-name"></b><p id="favorite-sub"></p></div></div></section>
+        <section id="artwork-block" hidden><h2>Artwork</h2><div class="artwork" id="artwork"></div></section>
+        <section id="games-block" hidden><h2>Games</h2><ul class="game-list" id="games"></ul></section>
+      </div>
+      <section id="badges-block" hidden><h2>Badges</h2><ul class="badges" id="badges"></ul></section>
+    </div>
+  </article>
+
+  <section class="missing" id="missing" hidden>
+    <h1>No public page here</h1>
+    <p>This player's page is private, or there's no player with that name.</p>
+    <a class="btn btn-outline" href="/">Back to the homepage</a>
+  </section>
+
+  <footer class="profile-foot"><span>A player page from RIFT Launcher</span><a href="/">Made by Samo_VR</a></footer>
+</main>
+<noscript><p class="noscript">Player pages need JavaScript. <a href="/">Back to the homepage</a></p></noscript>
+</body>
+</html>
