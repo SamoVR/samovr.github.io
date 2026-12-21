@@ -106,12 +106,11 @@ const DEFAULT = {
       ],
       "images": [
         "images/rift-game-canyon.webp",
-        "images/rift-game-outpost.webp",
-        "images/rift-game-brookfield.webp",
-        "images/rift-game-crystal-isles.webp",
         "images/rift-editor.webp",
         "images/rift-scripting.webp",
-        "images/rift-source-control.webp"
+        "images/rift-play.webp",
+        "images/rift-game-first-light.webp",
+        "images/rift-game-threshold.webp"
       ],
       "tabs": [
         {
@@ -129,8 +128,8 @@ const DEFAULT = {
           "tagline": "From a school project to an engine",
           "desc": "<p>Dates are when each version was tagged.</p><ul><li><b>April 2025, a school project.</b> The first version was a scene editor and renderer in C++ and OpenGL.</li><li><b>October 2026, 0.1, the first beta.</b> RIFT moves into its own repository and becomes an engine: a Studio-style editor, Lua scripting, Jolt physics, characters, and games that run as a client and a server.</li><li><b>October 2026, 0.3.</b> Source control inside the editor: staging, diffs, branches and a history graph.</li><li><b>November 2026, 0.5.</b> Online multiplayer with dedicated servers. A world of 30,000 parts costs five times less to keep running when nothing moves.</li><li><b>November 2026, 0.6.</b> Games build into one encrypted file, bad network data can no longer crash a host, and the world gets clouds and weather.</li><li><b>November 2026, 0.7.</b> Fire, smoke and explosions that flow around parts, an effects workbench, a materials panel and inverse kinematics.</li><li><b>December 2026, 0.8.</b> A leaner engine: ledge grabs, fall damage, healing and sprinting move out of the core and into ready-made scripts.</li><li><b>December 2026, 0.8.6 to 0.8.9.</b> Badges, voxels you can carve and break, Build Game for Steam and for testers, and a redesigned editor.</li></ul>",
           "images": [
-            "images/rift-game-outpost.webp",
-            "images/rift-source-control.webp"
+            "images/rift-editor.webp",
+            "images/rift-game-first-light.webp"
           ]
         },
         {
