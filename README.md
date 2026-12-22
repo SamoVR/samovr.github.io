@@ -2,6 +2,8 @@
 
 A static portfolio site (GitHub Pages) with a local admin dashboard. Plain HTML, CSS and JavaScript, plus two small vendored libraries. The only build step is one Node script, with no dependencies, that writes a page for every project.
 
+Rules for changing it, commits included, are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## File Structure
 
 ```
