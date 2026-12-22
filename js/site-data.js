@@ -87,7 +87,7 @@ const DEFAULT = {
       "iconImg": "images/rift-echo.webp",
       "accentColor": "#8b84ff",
       "shortDesc": "A game engine and editor for Windows that I'm building on my own in C++ and OpenGL. You script it in Lua, the way you would in Roblox Studio.",
-      "fullDesc": "<p>RIFT is a game engine built around the workflow Roblox Studio made familiar: an Explorer, Properties, parts and Lua. You build in the editor, press Play to test as a client and a server, and turn the result into a game that runs by itself.</p><p>It started as a school project in 2025 and it's still a one-person project. I work on all of it, from the renderer and the editor to the networking and the scripting API.</p><h3>What it does</h3><ul><li><b>A Studio-style editor.</b> Move, rotate and scale with snapping, insert parts and ready-made pieces, edit every property, undo anything.</li><li><b>Lua scripting.</b> <code>workspace</code>, <code>Instance.new</code>, <code>Touched</code>, <code>TweenService</code>, <code>task.wait</code>: the API Roblox developers know, with errors that point at the line.</li><li><b>Client and server.</b> Scripts and LocalScripts, RemoteEvents and RemoteFunctions, live replication. Switch between the client's and the server's view while you play.</li><li><b>Online multiplayer.</b> One player hosts and others join by address, over the internet or a local network. Dedicated servers run with no window and no player of their own.</li><li><b>Physics.</b> Jolt Physics under the hood: falling, bouncing, welded models, moving platforms that carry players, raycasts.</li><li><b>GUI, sound and models.</b> ScreenGuis with buttons and images, positional sound, and 3D models imported from OBJ, glTF and GLB.</li><li><b>Standalone builds.</b> Build Game packs a project into its own protected game. Players unzip it and play, with nothing else to install.</li><li><b>Git built in.</b> Every project can be a repository: commit, browse history, branch, and push to GitHub from inside the editor.</li><li><b>Sandboxed scripts.</b> No file system, no network, and a time limit on runaway loops. A place from someone else opens in safe mode until you trust it.</li></ul>",
+      "fullDesc": "<p>RIFT is a game engine built around the workflow Roblox Studio made familiar: an Explorer, Properties, parts and Lua. You build in the editor, press Play to test as a client and a server, and turn the result into a game that runs by itself.</p><p>It started as a school project in 2025 and it's still a one-person project. I work on all of it, from the renderer and the editor to the networking and the scripting API.</p><h3>What it does</h3><ul><li><b>A Studio-style editor.</b> Move, rotate and scale with snapping, insert parts and ready-made pieces, edit every property, undo anything.</li><li><b>Lua scripting.</b> <code>workspace</code>, <code>Instance.new</code>, <code>Touched</code>, <code>TweenService</code>, <code>task.wait</code>: the API Roblox developers know, with errors that point at the line.</li><li><b>Client and server.</b> Scripts and LocalScripts, RemoteEvents and RemoteFunctions, live replication. Switch between the client's and the server's view while you play.</li><li><b>Online multiplayer.</b> One player hosts and others join by address, over the internet or a local network. Dedicated servers run with no window and no player of their own.</li><li><b>Physics.</b> Jolt Physics under the hood: falling, bouncing, welded models, moving platforms that carry players, raycasts.</li><li><b>GUI, sound and models.</b> ScreenGuis with buttons and images, positional sound, and 3D models imported from OBJ, FBX, glTF, GLB and MagicaVoxel.</li><li><b>Standalone builds.</b> Build Game packs a project into its own protected game. Players unzip it and play, with nothing else to install.</li><li><b>Git built in.</b> Every project can be a repository: commit, browse history, branch, and push to GitHub from inside the editor.</li><li><b>Sandboxed scripts.</b> No file system, no network, and a time limit on runaway loops. A place from someone else opens in safe mode until you trust it.</li></ul>",
       "langs": "C++, OpenGL, GLSL, Lua, Jolt Physics, Dear ImGui",
       "tags": "Graphics, Tools",
       "status": "wip",
@@ -102,7 +102,7 @@ const DEFAULT = {
         "Explorer, Properties and Lua, like Roblox Studio",
         "Client and server, with online multiplayer",
         "Jolt physics, GUI, sound and model import",
-        "Games build into one file that runs on its own"
+        "Built games run on their own, with nothing to install"
       ],
       "images": [
         "images/rift-game-canyon.webp",
@@ -150,7 +150,7 @@ const DEFAULT = {
           "title": "Questions",
           "slug": "faq",
           "tagline": "Can I try it, is it free, is it made by Roblox?",
-          "desc": "<h3>Can I try it?</h3><p>Not by yourself yet. RIFT installs and updates through a custom launcher I'm building next to it, and that isn't ready to show. If you'd like to try RIFT early, <a href=\"/#contact\">send me a message</a>.</p><h3>Is RIFT free?</h3><p>Yes. RIFT is free to use, and so are the games you make with it.</p><h3>Is it made by Roblox?</h3><p>No. RIFT is an independent engine whose editor and scripting API are modelled on Roblox Studio, so the skills carry over. It is not affiliated with or endorsed by Roblox Corporation, and it does not connect to Roblox.</p><h3>Is it multiplayer?</h3><p>Yes. Games run as a client and a server with RemoteEvents and replication, like Roblox. There are no servers to find or rent: someone has to host.</p><h3>Can games be played without RIFT?</h3><p>Yes. Players unzip a built game and play it. They need no account and no installer.</p><h3>Does it run on Mac or Linux?</h3><p>Not yet. RIFT is made for Windows 10 and 11 (64-bit) with an OpenGL 3.3 graphics card, which almost every PC from the last decade has.</p>",
+          "desc": "<h3>Can I try it?</h3><p>Not by yourself yet. RIFT installs and updates through a custom launcher I'm building next to it, and that isn't ready to show. If you'd like to try RIFT early, <a href=\"/#contact\">send me a message</a>.</p><h3>Is RIFT free?</h3><p>Yes. RIFT is free to use, and so are the games you make with it.</p><h3>Is it made by Roblox?</h3><p>No. RIFT is an independent engine whose editor and scripting API are modelled on Roblox Studio, so the skills carry over. It is not affiliated with or endorsed by Roblox Corporation, and it does not connect to Roblox.</p><h3>Is it multiplayer?</h3><p>Yes. Games run as a client and a server with RemoteEvents and replication, like Roblox. There are no servers to find or rent: someone has to host.</p><h3>Can games be played without RIFT?</h3><p>Yes. Players unzip a built game and play it. They need no installer, and no account to play on their own. During the closed beta, joining someone else's game online needs a free RIFT account.</p><h3>Does it run on Mac or Linux?</h3><p>Not yet. RIFT is made for Windows 10 and 11 (64-bit) with an OpenGL 3.3 graphics card, which almost every PC from the last decade has.</p>",
           "images": []
         }
       ]
@@ -443,7 +443,7 @@ const DEFAULT = {
       ],
       "stats": [
         { "value": "4", "suffix": "+", "label": "Years programming" },
-        { "value": "3", "suffix": "M+", "label": "Game visits" },
+        { "value": "2.9", "suffix": "M+", "label": "Game visits" },
         { "auto": "projects", "label": "Projects" },
         { "auto": "systems", "label": "Systems written up" }
       ]
@@ -463,9 +463,9 @@ const DEFAULT = {
         "code": "-- SAM-OS: one Open/Close per door type, picked by attribute.\nlocal handlers = {\n\tHeavy = HeavyDoor,\n\tPPR = SlidingDoor,\n\tEmergencyBlast = BlastDoor,\n}\n\nlocal function setDoor(door, open)\n\tif door:GetAttribute(\"Broken\") then return \"skipped\" end\n\tlocal handler = handlers[door:GetAttribute(\"Type\")]\n\tif not handler then return \"unknown type\" end\n\treturn handler.set(door, open)\nend"
       },
       {
-        "file": "Renderer.cpp",
+        "file": "Object.cpp",
         "lang": "cpp",
-        "code": "// RIFT: draw every object in the scene hierarchy\nvoid Renderer::drawScene(const Scene& scene,\n                         const Camera& cam) {\n    shader.use();\n    shader.setMat4(\"uView\", cam.view());\n    shader.setMat4(\"uProj\", cam.projection(aspect));\n\n    for (const auto& obj : scene.objects()) {\n        shader.setMat4(\"uModel\", obj.transform.matrix());\n        (obj.texture ? *obj.texture : fallback).bind(0);\n        obj.mesh->draw();\n    }\n}"
+        "code": "// From RIFT's first version: draws one object\nvoid Object::draw(Shader& shader, Camera& camera) const {\n    shader.use();\n\n    const glm::mat4 modelMatrix = getGlobalTransform();\n    shader.setMat4(\"model\", modelMatrix);\n\n    if (texture && texture->isValid()) {\n        texture->bind();\n        shader.setInt(\"hasTexture\", 1);\n    }\n    else {\n        shader.setVec3(\"color\", color);\n        shader.setInt(\"hasTexture\", 0);\n    }\n\n    glBindVertexArray(VAO);\n    glDrawArrays(GL_TRIANGLES, 0, vertexCount);\n}"
       }
     ],
     "terminalEnabled": true,

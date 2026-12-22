@@ -66,7 +66,7 @@ Project fields:
 | `aliases` | Optional old slugs. Links from the old site (`/#/work/<old-slug>`) still land on the right page |
 | `demo` | Project-level replica (same values as on systems); usually you'll put demos on a system instead |
 
-Hero text, rotating role lines, stats and the code snippets typed out in the hero live under `settings.hero` and `settings.heroCode`. The hero snippets are short illustrative excerpts; swap in real code any time.
+Hero text, rotating role lines, stats and the code snippets typed out in the hero live under `settings.hero` and `settings.heroCode`. `Object.cpp` is shortened from RIFT's first version; the Lua ones are short examples.
 
 The code card always opens on a **Properties** tab (laid out like Roblox Studio's Properties window). It's built automatically from `settings.hero.eyebrow` (Role), your top skills in the first two skill groups, and your contact links, which copy or open on click. After a few seconds the card cycles into the code files; clicking any tab stops the cycling.
 
@@ -90,7 +90,7 @@ Admin is still a convenience page, not real security: anything on a static site 
 
 ## Media guidelines
 
-- Use **WebP** for screenshots and **MP4** instead of GIFs (the two old GIFs were 164 MB; as MP4 they're 4.6 MB).
+- Use **WebP** for screenshots and **MP4** instead of GIFs (the two old GIFs were 165 MB; as MP4 they're 4.6 MB).
 - Put a 720px-wide copy with the same name in `images/thumbs/` (cards use it; if it's missing, the full image is used automatically).
 - For a clip `images/name.mp4`, add a poster frame `images/name.webp` (and its thumb).
 
