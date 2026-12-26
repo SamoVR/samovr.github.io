@@ -146,6 +146,10 @@ If Pages is ever turned back on in one of those repositories, its site takes ove
 
 Every CSS/JS link in `index.html`, `admin.html` and `404.html` ends in `?v=…`. When you change any CSS or JS file, change that value (e.g. `?v=20261216a` → `?v=20261220a`) in all three pages, then run `node build-pages.mjs` so the project pages pick it up. Otherwise visitors' browsers can keep old cached files for a few minutes and mix them with the new page, which breaks the layout. Replacing only `site-data.js` doesn't need this.
 
+## Analytics
+
+`js/analytics.js` loads Google Analytics (`G-58653TNZE3`) on the homepage and project pages, only after a visitor accepts it. **Cookie settings** in the footer lets them change their mind. `admin.html` and `404.html` aren't tracked.
+
 ## Deploying
 
 Repo → **Settings → Pages** → Deploy from a branch → `main` → `/ (root)`. The site is live at `https://samovr.github.io/`.
