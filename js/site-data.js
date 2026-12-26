@@ -96,7 +96,8 @@ const DEFAULT = {
       "link": "https://github.com/SamoVR/RiftEngine/blob/main/docs/SCRIPTING.md",
       "links": [
         ["Editor guide", "https://github.com/SamoVR/RiftEngine/blob/main/docs/GUIDE.md"],
-        ["Changelog", "https://github.com/SamoVR/RiftEngine/blob/main/CHANGELOG.md"]
+        ["Changelog", "https://github.com/SamoVR/RiftEngine/blob/main/CHANGELOG.md"],
+        ["Support on Ko-fi", "https://ko-fi.com/samovr"]
       ],
       "highlights": [
         "Explorer, Properties and Lua, like Roblox Studio",
