@@ -773,3 +773,13 @@ a.featured-system{text-decoration:none}
 .consent-actions{display:flex;gap:.5rem;margin-top:.85rem}
 .consent-actions .btn{flex:1;min-height:44px;cursor:pointer}
 @media (max-width:600px){.consent{left:1rem;bottom:1rem}}
+/* Decline shakes and turns red, Accept bounces and turns green */
+#consent-no:is(:hover,:focus-visible){background:var(--bad);border-color:var(--bad);color:#1a0505}
+#consent-yes:is(:hover,:focus-visible){background:var(--ok);border-color:var(--ok);color:#04140a}
+.consent-bit{position:fixed;z-index:951;pointer-events:none;white-space:nowrap;font-size:20px;font-weight:800;line-height:1;text-shadow:0 2px 6px #000}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #consent-no:hover{animation:consentShake .28s linear infinite}
+  #consent-yes:hover{animation:consentBounce .45s ease-in-out infinite}
+}
+@keyframes consentShake{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-1.5deg)}40%{transform:translateX(3px) rotate(1.5deg)}60%{transform:translateX(-2px) rotate(-1deg)}80%{transform:translateX(2px) rotate(1deg)}}
+@keyframes consentBounce{0%,100%{transform:none}30%{transform:translateY(-3px) scale(1.04) rotate(-1deg)}65%{transform:translateY(1px) scale(1.02) rotate(1deg)}}
