@@ -783,3 +783,20 @@ a.featured-system{text-decoration:none}
 }
 @keyframes consentShake{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-1.5deg)}40%{transform:translateX(3px) rotate(1.5deg)}60%{transform:translateX(-2px) rotate(-1deg)}80%{transform:translateX(2px) rotate(1deg)}}
 @keyframes consentBounce{0%,100%{transform:none}30%{transform:translateY(-3px) scale(1.04) rotate(-1deg)}65%{transform:translateY(1px) scale(1.02) rotate(1deg)}}
+
+/* ═══════════════ KO-FI BUTTON ═══════════════ */
+.btn-kofi{--kofi:#ff7a6b;position:relative;overflow:hidden;color:#ffd9d3;border:1px solid color-mix(in srgb,var(--kofi) 45%,transparent);background:linear-gradient(135deg,rgba(255,122,107,.2),rgba(255,178,102,.08));transition:color .25s,border-color .25s,box-shadow .35s,transform .25s var(--ease)}
+.btn-kofi::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#ff7a6b,#ffb266);opacity:0;transition:opacity .3s}
+.btn-kofi::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-120%)}
+.btn-kofi{isolation:isolate}
+.btn-kofi::before,.btn-kofi::after{z-index:-1;pointer-events:none}
+.btn-kofi:is(:hover,:focus-visible){color:#2a0d08;border-color:transparent;transform:translateY(-1px);box-shadow:0 12px 30px -10px rgba(255,122,107,.65)}
+.btn-kofi:is(:hover,:focus-visible)::before{opacity:1}
+.kofi-cup{overflow:visible;transition:transform .35s var(--ease)}
+.btn-kofi:is(:hover,:focus-visible) .kofi-cup{transform:rotate(-8deg) scale(1.1)}
+@media (prefers-reduced-motion:no-preference){
+  .btn-kofi:is(:hover,:focus-visible)::after{transform:translateX(330%);transition:transform .7s var(--ease-io)}
+  .btn-kofi:is(:hover,:focus-visible) .kofi-steam{animation:kofiSteam 1.1s ease-out infinite}
+  .btn-kofi:is(:hover,:focus-visible) .kofi-steam+.kofi-steam{animation-delay:.3s}
+}
+@keyframes kofiSteam{0%{transform:translateY(3px);opacity:0}40%{opacity:1}100%{transform:translateY(-4px);opacity:0}}

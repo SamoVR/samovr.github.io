@@ -536,8 +536,11 @@ function openProject(i, opts) {
 
   // links: the main one, any extras, then copying this page's address
   const links = [p.link && [linkLabel(p.link), p.link], ...(p.links || [])].filter(l => l && l[1]);
-  $('#pm-links').innerHTML = links.map(([label, url], j) =>
-    `<a class="btn ${j ? 'btn-outline' : 'btn-primary pm-main-link'}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${extIcon}</a>`).join('') +
+  const isKofi = url => /^https:\/\/(www\.)?ko-fi\.com\//.test(url);
+  const cupIcon = '<svg class="kofi-cup" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="kofi-steam" d="M8 6c-1-1.3 1-2.2 0-3.5"/><path class="kofi-steam" d="M13 6c-1-1.3 1-2.2 0-3.5"/><path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 11h1.5a2.5 2.5 0 0 1 0 5H17"/></svg>';
+  $('#pm-links').innerHTML = links.map(([label, url], j) => isKofi(url)
+    ? `<a class="btn btn-kofi" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${cupIcon} ${esc(label)}</a>`
+    : `<a class="btn ${j ? 'btn-outline' : 'btn-primary pm-main-link'}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${extIcon}</a>`).join('') +
     `<button type="button" class="btn btn-outline" id="pm-share">${copyIcon} Copy page link</button>`;
 
   // previous / next project
